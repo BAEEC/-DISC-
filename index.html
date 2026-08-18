@@ -1,0 +1,809 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>DISC Behavioral Strengths Profile</title>
+<meta name="description" content="แบบประเมินแนวโน้มพฤติกรรมโดยอิงกรอบ DISC ฉบับย่อ 20 ข้อ สำหรับกิจกรรมในชั้นเรียน">
+<meta name="theme-color" content="#f5f5f7">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anuphan:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --d:#E8262A; --i:#FDC500; --s:#00A0E3; --c:#00A651;
+  --i-deep:#D9A200;
+  --bg:#F5F5F7; --card:#FFFFFF; --card-2:#FBFBFD;
+  --text:#1D1D1F; --text-2:#6E6E73; --text-3:#A1A1A6;
+  --line:rgba(0,0,0,.08); --line-2:rgba(0,0,0,.05);
+  --shadow:0 4px 24px rgba(0,0,0,.06), 0 1px 2px rgba(0,0,0,.04);
+  --shadow-lg:0 20px 60px rgba(0,0,0,.12);
+  --r:22px; --r-sm:14px;
+  --ease:cubic-bezier(.32,.72,0,1);
+  --safe-b:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme:dark){
+  :root{
+    --d:#FF453A; --i:#FFD60A; --s:#32C8FF; --c:#30D158;
+    --i-deep:#FFD60A;
+    --bg:#000000; --card:#1C1C1E; --card-2:#2C2C2E;
+    --text:#F5F5F7; --text-2:#98989D; --text-3:#636366;
+    --line:rgba(255,255,255,.12); --line-2:rgba(255,255,255,.07);
+    --shadow:0 4px 24px rgba(0,0,0,.4); --shadow-lg:0 20px 60px rgba(0,0,0,.6);
+  }
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+body{
+  background:var(--bg); color:var(--text);
+  font-family:"Anuphan",-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",sans-serif;
+  font-size:17px; line-height:1.55; font-weight:400;
+  -webkit-font-smoothing:antialiased; text-rendering:optimizeLegibility;
+  min-height:100dvh;
+}
+button{font-family:inherit;font-size:inherit;color:inherit;border:none;background:none;cursor:pointer}
+input{font-family:inherit;font-size:inherit;color:inherit}
+h1,h2,h3{margin:0;font-weight:600;letter-spacing:-.02em;line-height:1.2}
+p{margin:0}
+
+.wrap{max-width:680px;margin:0 auto;padding:0 20px calc(40px + var(--safe-b))}
+.screen{display:none;animation:fade .45s var(--ease)}
+.screen.on{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* ---------- Intro ---------- */
+.hero{padding:14vh 0 0;text-align:center}
+.eyebrow{font-size:13px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--text-3)}
+.hero h1{font-size:clamp(40px,11vw,64px);font-weight:700;letter-spacing:-.045em;margin:16px 0 4px;
+  background:linear-gradient(100deg,var(--d),var(--i-deep) 34%,var(--s) 66%,var(--c));
+  -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.hero h2{font-size:clamp(19px,5vw,24px);font-weight:600;margin-bottom:10px}
+.lede{color:var(--text-2);font-size:16px;max-width:420px;margin:0 auto}
+.meta{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:22px}
+.pill{background:var(--card);border:1px solid var(--line-2);border-radius:999px;padding:7px 15px;font-size:13.5px;color:var(--text-2);box-shadow:var(--shadow)}
+
+.card{background:var(--card);border-radius:var(--r);padding:22px;box-shadow:var(--shadow);margin-top:16px}
+.card h3{font-size:17px;margin-bottom:10px}
+.rules{list-style:none;margin:0;padding:0}
+.rules li{display:flex;gap:12px;padding:9px 0;font-size:15.5px;color:var(--text-2);border-bottom:1px solid var(--line-2)}
+.rules li:last-child{border:0;padding-bottom:0}
+.rules b{color:var(--text);font-weight:500}
+.num{flex:none;width:24px;height:24px;border-radius:50%;background:var(--card-2);color:var(--text-2);
+  font-size:12px;font-weight:600;display:grid;place-items:center;margin-top:2px}
+
+.field{margin-top:16px}
+.field label{display:block;font-size:13.5px;color:var(--text-2);margin-bottom:8px;font-weight:500}
+.field input{width:100%;background:var(--card);border:1px solid var(--line);border-radius:var(--r-sm);
+  padding:15px 16px;outline:none;transition:border-color .2s,box-shadow .2s}
+.field input:focus{border-color:var(--c);box-shadow:0 0 0 4px color-mix(in srgb,var(--c) 15%,transparent)}
+
+.btn{display:block;width:100%;background:var(--text);color:var(--bg);border-radius:999px;
+  padding:17px;font-size:17px;font-weight:600;text-align:center;margin-top:20px;
+  transition:transform .18s var(--ease),opacity .2s}
+.btn:active{transform:scale(.97)}
+.btn.ghost{background:var(--card);color:var(--text);border:1px solid var(--line);box-shadow:var(--shadow)}
+.btn.mini{padding:12px;font-size:15px;margin-top:10px}
+.foot{text-align:center;color:var(--text-3);font-size:12.5px;margin-top:26px;line-height:1.6}
+.foot a{color:var(--text-3)}
+
+/* ---------- Progress ---------- */
+.topbar{position:sticky;top:0;z-index:50;background:color-mix(in srgb,var(--bg) 78%,transparent);
+  backdrop-filter:saturate(180%) blur(20px);-webkit-backdrop-filter:saturate(180%) blur(20px);
+  padding:14px 20px 12px;border-bottom:1px solid var(--line-2)}
+.topbar-in{max-width:680px;margin:0 auto;display:flex;align-items:center;gap:14px}
+.back{width:34px;height:34px;flex:none;border-radius:50%;background:var(--card);display:grid;place-items:center;
+  box-shadow:var(--shadow);font-size:18px;color:var(--text-2);transition:transform .18s}
+.back:active{transform:scale(.9)}
+.back[disabled]{opacity:.3}
+.track{flex:1;height:6px;border-radius:3px;background:var(--line);overflow:hidden}
+.fill{height:100%;width:0;border-radius:3px;transition:width .5s var(--ease);
+  background:linear-gradient(90deg,var(--d),var(--i-deep) 34%,var(--s) 66%,var(--c));background-size:680px 100%}
+.count{flex:none;font-size:13px;font-weight:600;color:var(--text-2);font-variant-numeric:tabular-nums;min-width:44px;text-align:right}
+
+/* ---------- Quiz ---------- */
+.q{padding:8vh 0 0}
+.q-idx{font-size:13px;font-weight:600;letter-spacing:.12em;color:var(--text-3);text-transform:uppercase}
+.q-text{font-size:clamp(22px,5.6vw,30px);font-weight:600;letter-spacing:-.025em;line-height:1.38;margin:12px 0 30px}
+.scale{display:grid;gap:9px}
+.opt{display:flex;align-items:center;gap:14px;width:100%;text-align:left;background:var(--card);
+  border:1.5px solid transparent;border-radius:var(--r-sm);padding:15px 16px;box-shadow:var(--shadow);
+  transition:transform .16s var(--ease),border-color .16s,background .16s}
+.opt:active{transform:scale(.985)}
+.opt .dot{flex:none;width:24px;height:24px;border-radius:50%;border:1.8px solid var(--line);
+  display:grid;place-items:center;transition:.16s}
+.opt .dot i{width:10px;height:10px;border-radius:50%;background:transparent;transition:.16s;display:block}
+.opt .lb{flex:1;font-size:16px}
+.opt .n{font-size:13px;font-weight:600;color:var(--text-3);font-variant-numeric:tabular-nums}
+.opt.sel{border-color:var(--c);background:color-mix(in srgb,var(--c) 7%,var(--card))}
+.opt.sel .dot{border-color:var(--c)}
+.opt.sel .dot i{background:var(--c)}
+.opt.sel .n{color:var(--c)}
+@media (hover:hover){.opt:hover{border-color:var(--line)}}
+
+/* ---------- Result ---------- */
+.res-head{text-align:center;padding:6vh 0 0}
+.badge{display:inline-flex;align-items:center;gap:8px;border-radius:999px;padding:7px 16px;font-size:13px;font-weight:600}
+.big{font-size:clamp(56px,17vw,92px);font-weight:700;letter-spacing:-.05em;line-height:1.05;margin:14px 0 2px}
+.res-head .sub{font-size:19px;font-weight:600}
+.res-head .desc{color:var(--text-2);font-size:15.5px;margin-top:8px}
+
+.radar{display:block;margin:6px auto 0;width:min(300px,78vw);height:auto}
+.bars{display:grid;gap:14px;margin-top:4px}
+.bar-row .top{display:flex;align-items:baseline;gap:9px;margin-bottom:7px}
+.bar-row .k{font-size:15px;font-weight:700;width:16px}
+.bar-row .nm{font-size:14px;color:var(--text-2);flex:1}
+.bar-row .lv{font-size:12.5px;color:var(--text-3)}
+.bar-row .v{font-size:16px;font-weight:600;font-variant-numeric:tabular-nums}
+.bar{height:9px;border-radius:5px;background:var(--line);overflow:hidden}
+.bar span{display:block;height:100%;border-radius:5px;width:0;transition:width .9s var(--ease)}
+
+.trait{display:grid;gap:12px;margin-top:4px}
+.trait div{border-left:2.5px solid var(--line);padding-left:14px}
+.trait h4{margin:0 0 3px;font-size:13px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--text-3)}
+.trait p{font-size:15.5px;color:var(--text-2)}
+
+/* ---------- Story card ---------- */
+.story-wrap{margin-top:16px}
+#story{width:min(340px,86vw);aspect-ratio:9/16;margin:0 auto;border-radius:26px;overflow:hidden;
+  position:relative;box-shadow:var(--shadow-lg);color:#fff;display:flex;flex-direction:column;
+  padding:34px 26px;background:#111}
+#story .glow{position:absolute;inset:0;opacity:.95}
+#story .grain{position:absolute;inset:0;background:radial-gradient(120% 80% at 50% 0%,rgba(255,255,255,.22),transparent 60%)}
+#story .in{position:relative;display:flex;flex-direction:column;height:100%}
+#story .st-eye{font-size:10.5px;letter-spacing:.22em;text-transform:uppercase;opacity:.75;font-weight:600}
+#story .st-name{font-size:17px;font-weight:600;margin-top:4px}
+#story .st-animal{font-size:46px;line-height:1;margin-top:auto}
+#story .st-key{font-size:70px;font-weight:700;letter-spacing:-.05em;line-height:1;margin-top:10px}
+#story .st-title{font-size:19px;font-weight:600;margin-top:6px}
+#story .st-line{font-size:13px;opacity:.85;margin-top:8px;line-height:1.5}
+#story .st-bars{margin-top:20px;display:grid;gap:9px}
+#story .sb{display:flex;align-items:center;gap:9px}
+#story .sb b{width:13px;font-size:12px;font-weight:700;opacity:.9}
+#story .sb .t{flex:1;height:5px;border-radius:3px;background:color-mix(in srgb,currentColor 24%,transparent);overflow:hidden}
+#story .sb .t i{display:block;height:100%;background:currentColor;border-radius:3px}
+#story .sb .v{font-size:11.5px;opacity:.85;font-variant-numeric:tabular-nums}
+#story .st-foot{margin-top:16px;font-size:10px;opacity:.6;letter-spacing:.04em}
+
+/* ---------- Teacher ---------- */
+.t-head{padding:5vh 0 0}
+.t-head h1{font-size:32px}
+.t-head p{color:var(--text-2);font-size:15px;margin-top:6px}
+.stat{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:16px}
+.stat .box{background:var(--card);border-radius:var(--r-sm);padding:16px;box-shadow:var(--shadow)}
+.stat .box .n{font-size:30px;font-weight:700;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.stat .box .l{font-size:12.5px;color:var(--text-2);margin-top:2px}
+.dist{display:grid;gap:16px;margin-top:6px}
+.dcol{display:flex;align-items:center;gap:12px}
+.dcol .key{width:34px;height:34px;flex:none;border-radius:11px;display:grid;place-items:center;font-weight:700;font-size:15px;color:#fff}
+.dcol .body{flex:1}
+.dcol .lbl{display:flex;justify-content:space-between;font-size:13.5px;color:var(--text-2);margin-bottom:6px}
+.dcol .lbl b{color:var(--text);font-weight:600}
+.roompick{display:flex;gap:9px}
+.roompick input{flex:1;background:var(--card-2);border:1px solid var(--line);border-radius:var(--r-sm);
+  padding:13px 14px;outline:none;text-transform:uppercase;letter-spacing:.08em;font-weight:600}
+.roompick input:focus{border-color:var(--s)}
+.roompick button{flex:none;background:var(--text);color:var(--bg);border-radius:var(--r-sm);padding:0 20px;font-weight:600;font-size:15px}
+.chips{display:flex;gap:7px;flex-wrap:wrap;margin-top:12px}
+.chips button{background:var(--card-2);border:1px solid var(--line-2);border-radius:999px;padding:6px 13px;
+  font-size:13px;font-weight:500;color:var(--text-2)}
+.chips button.on{background:var(--text);color:var(--bg);border-color:transparent}
+.sharegrid{display:flex;gap:14px;align-items:flex-start;margin-top:16px;padding-top:16px;border-top:1px solid var(--line-2)}
+.sharegrid img{flex:none;border-radius:10px;background:#fff}
+.sharegrid>div{flex:1;min-width:0}
+@media (max-width:460px){.sharegrid{flex-direction:column;align-items:center;text-align:center}}
+.live{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;color:var(--text-3);margin-top:10px}
+.live i{width:7px;height:7px;border-radius:50%;background:var(--c);display:block;animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.25}}
+
+.tbl{width:100%;border-collapse:collapse;font-size:14.5px;margin-top:4px}
+.tbl th{text-align:left;font-size:12px;font-weight:600;color:var(--text-3);text-transform:uppercase;letter-spacing:.06em;padding:0 8px 8px 0}
+.tbl td{padding:10px 8px 10px 0;border-top:1px solid var(--line-2);font-variant-numeric:tabular-nums}
+.tbl td:first-child{font-weight:500}
+.tag{display:inline-block;border-radius:7px;padding:2px 8px;font-size:12.5px;font-weight:600;color:#fff}
+.tbl .del{color:var(--text-3);font-size:15px;padding:2px 6px;border-radius:6px;line-height:1}
+.tbl .del:hover{color:var(--d);background:color-mix(in srgb,var(--d) 12%,transparent)}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+textarea{width:100%;min-height:96px;background:var(--card);border:1px solid var(--line);border-radius:var(--r-sm);
+  padding:13px 14px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12.5px;color:var(--text);outline:none;resize:vertical}
+.code{background:var(--card-2);border-radius:var(--r-sm);padding:13px 14px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;
+  font-size:12.5px;word-break:break-all;color:var(--text-2);border:1px solid var(--line-2)}
+.empty{text-align:center;color:var(--text-3);font-size:14.5px;padding:26px 0}
+.toast{position:fixed;left:50%;bottom:calc(24px + var(--safe-b));transform:translate(-50%,20px);
+  background:var(--text);color:var(--bg);border-radius:999px;padding:11px 20px;font-size:14.5px;font-weight:500;
+  opacity:0;pointer-events:none;transition:.3s var(--ease);z-index:99;box-shadow:var(--shadow-lg)}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+.linkbar{display:flex;justify-content:center;gap:18px;margin-top:22px}
+.linkbar button{font-size:13.5px;color:var(--text-3)}
+</style>
+</head>
+<body>
+
+<div class="topbar" id="topbar" style="display:none">
+  <div class="topbar-in">
+    <button class="back" id="back" aria-label="ย้อนกลับ">‹</button>
+    <div class="track"><div class="fill" id="fill"></div></div>
+    <div class="count" id="count">0 / 20</div>
+  </div>
+</div>
+
+<div class="wrap">
+
+<!-- ============ INTRO ============ -->
+<section class="screen on" id="s-intro">
+  <div class="hero">
+    <div class="eyebrow">Behavioral Strengths Profile</div>
+    <h1>DISC</h1>
+    <h2>แบบประเมินแนวโน้มพฤติกรรม</h2>
+    <p class="lede">ฉบับย่อ 20 ข้อ สำหรับกิจกรรมในชั้นเรียน อ่านผลเป็น “รูปแบบพฤติกรรมที่เด่นกว่า” ไม่ใช่ป้ายกำกับบุคลิกภาพ</p>
+    <div class="meta">
+      <span class="pill">20 ข้อ</span>
+      <span class="pill">4–6 นาที</span>
+      <span class="pill">ไม่มีคำตอบถูกผิด</span>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>ก่อนเริ่มตอบ</h3>
+    <ul class="rules">
+      <li><span class="num">1</span><span>ตอบจาก<b>พฤติกรรมที่เกิดขึ้นจริง</b>ในช่วง 3–6 เดือนที่ผ่านมา ไม่ใช่ภาพที่อยากให้ตัวเองเป็น</span></li>
+      <li><span class="num">2</span><span>ใช้<b>ความรู้สึกแรก</b> ไม่ต้องเดาว่าข้อนั้นวัดอะไร</span></li>
+      <li><span class="num">3</span><span>ถ้าพฤติกรรมเปลี่ยนตามสถานการณ์ ให้เลือกแบบที่<b>เกิดขึ้นบ่อยที่สุด</b></span></li>
+    </ul>
+    <div class="field">
+      <label for="nm">ชื่อหรือชื่อเล่น <span style="color:var(--text-3)">(ใช้แสดงบนการ์ดผลลัพธ์)</span></label>
+      <input id="nm" type="text" placeholder="เช่น มายด์" autocomplete="off" maxlength="24">
+    </div>
+    <div class="field" id="roomField">
+      <label for="rm">รหัสห้อง <span style="color:var(--text-3)">(อาจารย์เป็นผู้แจ้ง)</span></label>
+      <input id="rm" type="text" placeholder="เช่น SEC01" autocomplete="off" maxlength="16" style="text-transform:uppercase;letter-spacing:.08em;font-weight:600">
+    </div>
+    <button class="btn" id="start">เริ่มทำแบบประเมิน</button>
+  </div>
+
+  <p class="foot">แบบประเมินต้นแบบเพื่อการเรียนรู้และพัฒนาทีม • ไม่ใช่เครื่องมือวินิจฉัยทางจิตวิทยา<br>ไม่ใช่ Everything DiSC® และไม่ควรใช้คัดเลือกบุคคลหรือให้เกรด</p>
+  <div class="linkbar"><button id="toTeacher">แดชบอร์ดสำหรับผู้สอน →</button></div>
+</section>
+
+<!-- ============ QUIZ ============ -->
+<section class="screen" id="s-quiz">
+  <div class="q">
+    <div class="q-idx" id="qidx">ข้อ 1</div>
+    <h2 class="q-text" id="qtext"></h2>
+    <div class="scale" id="scale"></div>
+  </div>
+</section>
+
+<!-- ============ RESULT ============ -->
+<section class="screen" id="s-result">
+  <div class="res-head">
+    <span class="badge" id="rBadge">Primary Tendency</span>
+    <div class="big" id="rKey">D</div>
+    <div class="sub" id="rTitle"></div>
+    <p class="desc" id="rDesc"></p>
+  </div>
+
+  <div class="card">
+    <svg class="radar" id="radar" viewBox="0 0 240 240" aria-hidden="true"></svg>
+    <div class="bars" id="bars"></div>
+  </div>
+
+  <div class="card">
+    <h3 id="tHead">จุดแข็งและจุดที่ควรระวัง</h3>
+    <div class="trait" id="traits"></div>
+  </div>
+
+  <div class="card" id="secCard">
+    <h3>แนวโน้มอันดับสอง</h3>
+    <p style="color:var(--text-2);font-size:15.5px" id="secText"></p>
+  </div>
+
+  <div class="story-wrap">
+    <div id="story">
+      <div class="glow"></div><div class="grain"></div>
+      <div class="in">
+        <div class="st-eye">DISC Profile</div>
+        <div class="st-name" id="stName"></div>
+        <div class="st-animal" id="stAnimal">🐂</div>
+        <div class="st-key" id="stKey">D</div>
+        <div class="st-title" id="stTitle"></div>
+        <div class="st-line" id="stLine"></div>
+        <div class="st-bars" id="stBars"></div>
+        <div class="st-foot" id="stFoot"></div>
+      </div>
+    </div>
+    <button class="btn" id="dl">บันทึกการ์ดเป็นรูปภาพ</button>
+    <button class="btn ghost mini" id="retake">ทำแบบประเมินใหม่</button>
+    <div id="codeBox" style="margin-top:16px;display:none">
+      <p style="font-size:13.5px;color:var(--text-2);margin-bottom:8px">ส่งรหัสนี้ให้อาจารย์เพื่อรวมผลของห้อง</p>
+      <div class="code" id="codeText"></div>
+      <button class="btn ghost mini" id="copyCode">คัดลอกรหัส</button>
+    </div>
+  </div>
+  <p class="foot">ผลนี้สะท้อนแนวโน้มพฤติกรรม ไม่ใช่การวัดความสามารถ ทุกสไตล์มีทั้งจุดแข็งและจุดที่ต้องระวัง</p>
+</section>
+
+<!-- ============ TEACHER ============ -->
+<section class="screen" id="s-teacher">
+  <div class="t-head">
+    <div class="eyebrow">Class Dashboard</div>
+    <h1>ภาพรวมของห้องเรียน</h1>
+    <p id="tSubtitle">สรุปการกระจายตัวของแนวโน้ม D / I / S / C ในกลุ่ม</p>
+  </div>
+
+  <div class="card">
+    <h3>เลือกห้อง</h3>
+    <div class="roompick">
+      <input id="tRoom" type="text" placeholder="รหัสห้อง เช่น SEC01" autocomplete="off" maxlength="16">
+      <button id="tGo">ดูผล</button>
+    </div>
+    <div class="chips" id="roomChips"></div>
+    <div id="shareBox" style="display:none">
+      <div class="sharegrid">
+        <img id="qr" alt="QR สำหรับเข้าแบบประเมินของห้องนี้" width="132" height="132">
+        <div>
+          <p style="font-size:13.5px;color:var(--text-2);margin-bottom:8px">ให้นักศึกษาสแกน หรือเปิดลิงก์นี้ รหัสห้องจะถูกกรอกให้อัตโนมัติ</p>
+          <div class="code" id="shareLink"></div>
+          <button class="btn ghost mini" id="copyLink">คัดลอกลิงก์</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="stat">
+    <div class="box"><div class="n" id="kTotal">0</div><div class="l">ผู้ตอบทั้งหมด</div></div>
+    <div class="box"><div class="n" id="kTop">–</div><div class="l">แนวโน้มที่พบมากที่สุด</div></div>
+  </div>
+
+  <div class="card">
+    <h3>สัดส่วนแนวโน้มหลัก (Primary)</h3>
+    <div class="dist" id="dist"></div>
+    <div class="empty" id="distEmpty">ยังไม่มีข้อมูล เพิ่มผลของนักศึกษาด้านล่างได้เลย</div>
+  </div>
+
+  <div class="card">
+    <h3>ค่าเฉลี่ยของทั้งห้อง</h3>
+    <div class="bars" id="avgBars"></div>
+  </div>
+
+  <div class="card">
+    <h3>รายชื่อผู้ตอบ</h3>
+    <div style="overflow-x:auto">
+      <table class="tbl" id="tbl">
+        <thead><tr><th>ชื่อ</th><th>สไตล์</th><th>D</th><th>I</th><th>S</th><th>C</th><th></th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+    <div class="empty" id="tblEmpty">ยังไม่มีรายชื่อ</div>
+    <div class="row2" style="margin-top:14px">
+      <button class="btn ghost mini" id="csv" style="margin-top:0">ดาวน์โหลด CSV</button>
+      <button class="btn ghost mini" id="dedupe" style="margin-top:0">ลบรายการซ้ำ</button>
+    </div>
+    <button class="btn ghost mini" id="clear">ล้างข้อมูลห้องนี้</button>
+  </div>
+
+  <div class="card">
+    <h3>เพิ่มผลด้วยรหัส</h3>
+    <p style="color:var(--text-2);font-size:14.5px;margin-bottom:12px">วางรหัสที่นักศึกษาส่งมา ครั้งละหลายรหัสได้ โดยขึ้นบรรทัดใหม่</p>
+    <textarea id="paste" placeholder="DISC1.xxxxxxxx&#10;DISC1.yyyyyyyy"></textarea>
+    <button class="btn ghost mini" id="importBtn">เพิ่มเข้าห้อง</button>
+  </div>
+
+  <div class="linkbar"><button id="toIntro">← กลับหน้าแบบประเมิน</button></div>
+  <p class="foot" id="syncNote"></p>
+</section>
+
+</div>
+<div class="toast" id="toast"></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js" crossorigin="anonymous"></script>
+<script>
+/* ============================================================
+   CONFIG — เติม URL ของ Google Apps Script ตรงนี้ถ้าต้องการรวมผล
+   ข้ามเครื่องอัตโนมัติ (ดูวิธีทำใน README.md) ถ้าเว้นว่างไว้
+   ระบบจะใช้การเก็บในเครื่อง + วิธีวางรหัสแทน
+   ============================================================ */
+const SYNC_URL = "";
+const TEACHER_PIN = "";   // เว้นว่าง = เข้าแดชบอร์ดได้เลย / ใส่เลข = ต้องกรอกก่อนเข้า
+
+/* ---------------- ข้อคำถาม ---------------- */
+const Q = [
+  ["เวลาคุยงานแล้วทุกคนพยายามเลี่ยงประเด็นสำคัญ ฉันมักเป็นคนพูดเรื่องนั้นตรง ๆ","D",0],
+  ["ถ้าเพื่อนอธิบายอะไรยาวหรือใช้เวลาคิดนาน ฉันยังฟังได้จนจบโดยไม่รีบตัดบท","S",0],
+  ["เวลาเจอคนใหม่ ๆ ฉันมักเป็นฝ่ายชวนคุยหรือทำความรู้จักก่อนได้ไม่ยาก","I",0],
+  ["ก่อนตัดสินใจเรื่องสำคัญ ฉันมักอยากมีข้อมูลให้มากพอจนรู้สึกมั่นใจกับสิ่งที่เลือก","C",0],
+  ["เวลาเสนอไอเดีย ฉันมักทำให้คนอื่นรู้สึกอยากเข้ามามีส่วนร่วมด้วย","I",0],
+  ["ถ้ามีข้อมูลมากพอให้ตัดสินใจ ฉันพร้อมเลือกแล้วเดินหน้าต่อ ไม่ต้องรอให้ชัวร์ 100%","D",0],
+  ["ก่อนส่งงาน ฉันมักเช็กความถูกต้อง แม้จะเป็นจุดเล็ก ๆ ที่คนอื่นอาจไม่ทันสังเกต","C",0],
+  ["ถ้าเพื่อนในทีมติดปัญหา ฉันมักเข้าไปช่วยก่อน แล้วค่อยกลับมาจัดการงานของตัวเอง","S",0],
+  ["ยิ่งเป็นงานยากหรือท้าทาย ฉันยิ่งอยากลองเอาชนะและทำให้สำเร็จ","D",0],
+  ["ถ้าฉันอินกับไอเดียไหน ฉันมักเล่าให้คนรอบตัวรู้สึกตื่นเต้นหรืออยากทำไปด้วยกัน","I",0],
+  ["เวลาในทีมเห็นไม่ตรงกัน ฉันมักพยายามหาทางที่ทุกคนยังทำงานต่อด้วยกันได้","S",0],
+  ["ฉันทำงานได้สบายใจกว่า ถ้ารู้ชัดว่ามาตรฐานของงานที่ดีคืออะไร","C",0],
+  ["ถ้ามีการเปลี่ยนแปลงครั้งใหญ่ ฉันมักทำได้ดีกว่าเมื่อมีเวลาเตรียมตัวและรู้คร่าว ๆ ว่าจะเจออะไร","S",0],
+  ["ฉันชอบรับผิดชอบเป้าหมายที่ชัดเจน แล้วเลือกวิธีไปให้ถึงเป้าหมายด้วยตัวเอง","D",0],
+  ["ก่อนเลือกทำอะไรที่มีความเสี่ยง ฉันมักคิดไว้ก่อนว่าถ้าไม่เป็นตามแผนจะรับมือยังไง","C",0],
+  ["เวลาเจอเรื่องใหม่ ๆ ฉันมักมองก่อนว่ามีโอกาสหรืออะไรน่าลอง มากกว่าจะคิดถึงข้อจำกัด","I",0],
+  ["ถ้าภาพรวมดูโอเค ฉันมักตัดสินใจไปเลย โดยไม่ได้ไล่เช็กทุกรายละเอียดหรือความเสี่ยงซ้ำ","C",1],
+  ["แม้ฉันจะรู้สึกว่าทีมควรตัดสินใจแล้วเดินหน้าต่อ ฉันก็มักรอให้คนอื่นเป็นคนกำหนดทิศทางก่อน","D",1],
+  ["เวลาอยู่กับคนที่ยังไม่สนิท ฉันมักรอให้อีกฝ่ายเริ่มคุยก่อน","I",1],
+  ["ถ้าคนอื่นต้องใช้เวลาคิดหรือปรับตัว ฉันมักรู้สึกอยากให้รีบข้ามช่วงนั้นแล้วไปทำต่อเลย","S",1]
+];
+const SCALE = ["ไม่ตรงกับฉันเลย","ค่อนข้างไม่ตรง","ขึ้นอยู่กับสถานการณ์","ค่อนข้างตรง","ตรงกับฉันมาก"];
+
+const STYLE = {
+  D:{name:"Dominance", animal:"กระทิงดุ", emoji:"🐂", th:"มุ่งผลลัพธ์ กล้าตัดสินใจ",
+     traits:"Direct · Decisive · Doer",
+     desc:"มักมุ่งผลลัพธ์ กล้าตัดสินใจ ชอบความท้าทายและอิสระในการลงมือทำ",
+     strength:"ผลักดันงานให้เดินหน้า ตัดสินใจได้เร็ว และรับผิดชอบเป้าหมายที่ยาก",
+     over:"เร่งคนอื่นมากเกินไป ฟังน้อยลง หรือประเมินความเสี่ยงไม่พอ",
+     grow:"เปิดพื้นที่ให้ข้อมูลและมุมมองของทีมก่อนตัดสินใจเรื่องสำคัญ",
+     short:"ตรงไปตรงมา ตัดสินใจไว และไม่กลัวเรื่องยาก",
+     g:["#C8121A","#F4483C"], fg:"#FFFFFF"},
+  I:{name:"Influence", animal:"อินทรีช่างคุย", emoji:"🦅", th:"สื่อสาร เชื่อมคน สร้างพลัง",
+     traits:"Inspirational · Interactive · Interesting",
+     desc:"มักให้ความสำคัญกับผู้คน การสื่อสาร โอกาส และการสร้างพลังร่วม",
+     strength:"โน้มน้าว เชื่อมคน สร้างบรรยากาศและแรงจูงใจให้ทีม",
+     over:"พูดมากกว่าฟัง กระโดดไปเรื่องใหม่ หรือมองข้ามรายละเอียด",
+     grow:"ใช้ checklist และหยุดทบทวนข้อเท็จจริงก่อนตัดสินใจผูกมัด",
+     short:"เล่าเรื่องเก่ง เปิดใจคนง่าย และมองเห็นโอกาสก่อนใคร",
+     g:["#F0A500","#FFDC4A"], fg:"#4A3200"},
+  S:{name:"Steadiness", animal:"หนูใจดี", emoji:"🐭", th:"ใจเย็น สนับสนุน ร่วมมือ",
+     traits:"Stable · Supportive · Sincere",
+     desc:"มักให้ความสำคัญกับความร่วมมือ ความมั่นคง ความไว้วางใจ และความต่อเนื่อง",
+     strength:"รับฟัง สนับสนุนคนอื่น และรักษาความสม่ำเสมอของทีมไว้ได้",
+     over:"หลีกเลี่ยงความขัดแย้ง ยอมมากเกินไป หรือปรับตัวต่อการเปลี่ยนแปลงช้า",
+     grow:"สื่อสารข้อกังวลให้เร็วขึ้น และฝึกให้ feedback ที่ชัดเจนขึ้น",
+     short:"ใจเย็น รับฟังจริง และเป็นคนที่ทีมวางใจได้",
+     g:["#0077B6","#3FC4F0"], fg:"#FFFFFF"},
+  C:{name:"Conscientiousness", animal:"หมีใจเย็น", emoji:"🐻", th:"วิเคราะห์ รอบคอบ เน้นมาตรฐาน",
+     traits:"Cautious · Careful · Conscientious",
+     desc:"มักให้ความสำคัญกับเหตุผล ความถูกต้อง มาตรฐาน และการลดความเสี่ยง",
+     strength:"วิเคราะห์ ตรวจคุณภาพ วางระบบ และสังเกตรายละเอียดที่คนอื่นมองข้าม",
+     over:"วิเคราะห์นานเกินไป perfectionism หรือคาดหวังมาตรฐานสูงเกินบริบท",
+     grow:"กำหนดเกณฑ์ว่าข้อมูลแค่ไหนคือพอ และตั้ง deadline ให้การตัดสินใจ",
+     short:"คิดเป็นระบบ รอบคอบ และเห็นรายละเอียดที่คนอื่นมองข้าม",
+     g:["#00803E","#3ED17A"], fg:"#FFFFFF"}
+};
+const KEYS=["D","I","S","C"];
+const ADJ={D:["I","C"],I:["D","S"],S:["I","C"],C:["S","D"]};
+const DARK=matchMedia("(prefers-color-scheme:dark)").matches;
+/* สีสำหรับพื้น/แถบ */
+const HEX = DARK ? {D:"#FF453A",I:"#FFD60A",S:"#32C8FF",C:"#30D158"}
+                 : {D:"#E8262A",I:"#FDC500",S:"#00A0E3",C:"#00A651"};
+/* สีสำหรับตัวอักษร ปรับให้อ่านชัดบนพื้นหลังของโหมดนั้น ๆ */
+const TXT = DARK ? {D:"#FF6961",I:"#FFD60A",S:"#5AD2FF",C:"#4CDF7B"}
+                 : {D:"#D31F23",I:"#B98A00",S:"#0083BC",C:"#008342"};
+/* สีตัวอักษรบนป้ายสีทึบ เหลืองต้องใช้ตัวอักษรเข้ม */
+const CHIPFG={D:"#fff",I:"#4A3200",S:"#fff",C:"#fff"};
+
+function level(v){
+  if(v<1.80)return"ต่ำ"; if(v<2.60)return"ค่อนข้างต่ำ";
+  if(v<3.40)return"ปานกลาง"; if(v<4.20)return"ค่อนข้างสูง"; return"สูง";
+}
+function score(ans){
+  const sum={D:0,I:0,S:0,C:0};
+  ans.forEach((a,i)=>{const[,dim,rev]=Q[i];sum[dim]+=rev?6-a:a});
+  const out={};KEYS.forEach(k=>out[k]=+(sum[k]/5).toFixed(2));return out;
+}
+function profile(sc){
+  const r=KEYS.map(k=>[k,sc[k]]).sort((a,b)=>b[1]-a[1]);
+  const[p,q,t]=r, gap=p[1]-q[1];
+  let label,kind;
+  if(t && p[1]-t[1]<0.20){label="Mixed";kind="mixed"}
+  else if(gap>=0.40){label=p[0];kind="single"}
+  else if(ADJ[p[0]].includes(q[0])){label=p[0]+q[0].toLowerCase();kind="blend"}
+  else{label="Mixed";kind="mixed"}
+  return{rank:r,primary:p[0],secondary:q[0],gap:+gap.toFixed(2),label,kind};
+}
+
+/* ---------------- state ---------------- */
+let state={name:"",room:"",i:0,ans:new Array(20).fill(0),locked:false};
+const $=id=>document.getElementById(id);
+const screens={intro:$("s-intro"),quiz:$("s-quiz"),result:$("s-result"),teacher:$("s-teacher")};
+function show(n){
+  Object.values(screens).forEach(s=>s.classList.remove("on"));
+  screens[n].classList.add("on");
+  $("topbar").style.display=n==="quiz"?"block":"none";
+  window.scrollTo({top:0,behavior:"instant"});
+}
+function toast(m){const t=$("toast");t.textContent=m;t.classList.add("on");clearTimeout(t._x);t._x=setTimeout(()=>t.classList.remove("on"),2200)}
+
+/* ---------------- quiz ---------------- */
+function renderQ(){
+  $("scale").style.pointerEvents="";
+  const[text]=Q[state.i];
+  $("qidx").textContent="ข้อ "+(state.i+1);
+  $("qtext").textContent=text;
+  const cur=state.ans[state.i];
+  $("scale").innerHTML=SCALE.map((lb,n)=>
+    `<button class="opt${cur===n+1?" sel":""}" data-v="${n+1}">
+       <span class="dot"><i></i></span><span class="lb">${lb}</span><span class="n">${n+1}</span>
+     </button>`).join("");
+  $("fill").style.width=(state.i/20*100)+"%";
+  $("count").textContent=state.i+1+" / 20";
+  $("back").disabled=state.i===0;
+}
+$("scale").addEventListener("click",e=>{
+  const b=e.target.closest(".opt"); if(!b||state.locked)return;
+  state.ans[state.i]=+b.dataset.v;
+  [...$("scale").children].forEach(c=>c.classList.toggle("sel",c===b));
+  $("fill").style.width=((state.i+1)/20*100)+"%";
+  if(state.i>=19){
+    state.locked=true;                       // ข้อสุดท้าย กดได้ครั้งเดียว
+    $("scale").style.pointerEvents="none";
+  }
+  setTimeout(()=>{ state.i<19 ? (state.i++,renderQ()) : finish(); },280);
+});
+$("back").onclick=()=>{if(state.i>0){state.i--;renderQ()}};
+$("start").onclick=()=>{
+  const room=$("rm").value.trim().toUpperCase();
+  if(!room){toast("กรอกรหัสห้องที่อาจารย์แจ้งก่อน");$("rm").focus();return}
+  state.name=$("nm").value.trim()||"ไม่ระบุชื่อ";
+  state.room=room;
+  state.i=0;state.ans=new Array(20).fill(0);state.locked=false;
+  $("scale").style.pointerEvents="";
+  show("quiz");renderQ();
+};
+
+/* ---------------- result ---------------- */
+function finish(){
+  const sc=score(state.ans), pr=profile(sc);
+  const rec={n:state.name,r:state.room,a:state.ans.join(""),s:sc,p:pr.label,pk:pr.primary,t:Date.now()};
+  saveLocal(rec); pushRemote(rec);
+  renderResult(sc,pr);
+  show("result");
+}
+function renderResult(sc,pr){
+  const P=STYLE[pr.primary], S2=STYLE[pr.secondary];
+  $("rBadge").textContent = pr.kind==="mixed" ? "Mixed / Contextual Profile"
+    : pr.kind==="blend" ? "Blended Style" : "Primary Tendency";
+  $("rBadge").style.background="color-mix(in srgb,"+HEX[pr.primary]+" 15%,transparent)";
+  $("rBadge").style.color=TXT[pr.primary];
+  $("rKey").textContent=pr.label;
+  $("rKey").style.color=TXT[pr.primary];
+  $("rTitle").innerHTML = pr.kind==="mixed"
+    ? "คะแนนหลายมิติใกล้เคียงกัน"
+    : `${P.emoji} ${P.animal} · ${P.name}`;
+  $("rDesc").textContent = pr.kind==="mixed"
+    ? "พฤติกรรมของคุณยืดหยุ่นตามบริบทมากกว่าจะเด่นด้านใดด้านหนึ่ง ให้อ่านจากคะแนนจริงของทั้ง 4 มิติแทนการจัดประเภท"
+    : P.desc;
+
+  radar(sc);
+  $("bars").innerHTML=pr.rank.map(([k,v])=>{
+    const st=STYLE[k];
+    return `<div class="bar-row">
+      <div class="top"><span class="k" style="color:${TXT[k]}">${k}</span>
+      <span class="nm">${st.emoji} ${st.animal} · ${st.name}</span>
+      <span class="lv">${level(v)}</span><span class="v">${v.toFixed(2)}</span></div>
+      <div class="bar"><span style="background:${HEX[k]}" data-w="${(v-1)/4*100}"></span></div></div>`;
+  }).join("");
+  requestAnimationFrame(()=>$("bars").querySelectorAll(".bar span").forEach(s=>s.style.width=s.dataset.w+"%"));
+
+  $("tHead").textContent = pr.kind==="mixed" ? "อ่านจากมิติที่คะแนนสูงสุด: "+pr.primary : "จุดแข็งและจุดที่ควรระวัง";
+  $("traits").innerHTML=`
+    <div style="border-color:${HEX[pr.primary]}"><h4>Potential Strength</h4><p>${P.strength}</p></div>
+    <div style="border-color:${HEX[pr.primary]}66"><h4>Strength in Overdrive</h4><p>${P.over}</p></div>
+    <div style="border-color:var(--line)"><h4>Growth Challenge</h4><p>${P.grow}</p></div>`;
+  $("secText").innerHTML=`<b style="color:${TXT[pr.secondary]}">${S2.emoji} ${pr.secondary} — ${S2.animal}</b> (${sc[pr.secondary].toFixed(2)}) ห่างจากอันดับหนึ่ง ${pr.gap.toFixed(2)} คะแนน ${S2.strength}`;
+
+  // story card
+  const g=P.g;
+  document.querySelector("#story .glow").style.background=
+    `linear-gradient(160deg,${g[0]},${g[1]})`;
+  $("story").style.color=P.fg;
+  $("stName").textContent=state.name;
+  $("stAnimal").textContent=P.emoji;
+  $("stKey").textContent=pr.label;
+  $("stTitle").textContent=pr.kind==="mixed"?"Mixed Profile":P.animal+" · "+P.name;
+  $("stLine").textContent=pr.kind==="mixed"?"ยืดหยุ่นตามสถานการณ์ ปรับโหมดได้ตามสิ่งที่ทีมต้องการ":P.short;
+  $("stBars").innerHTML=KEYS.map(k=>
+    `<div class="sb"><b>${k}</b><span class="t"><i style="width:${(sc[k]-1)/4*100}%"></i></span><span class="v">${sc[k].toFixed(2)}</span></div>`).join("");
+  $("stFoot").textContent="DISC Behavioral Strengths Profile · Short Form 20 Items";
+
+  const code="DISC1."+encode({n:state.name,r:state.room,a:state.ans.join("")});
+  $("codeText").textContent=code;
+  $("codeBox").style.display = SYNC_URL ? "none" : "block";
+  $("copyCode").onclick=()=>{navigator.clipboard.writeText(code).then(()=>toast("คัดลอกรหัสแล้ว"))};
+}
+/* วางตำแหน่งตามวง DISC: D บนซ้าย · I บนขวา · S ล่างขวา · C ล่างซ้าย */
+function radar(sc){
+  const cx=120,cy=124,R=72;
+  const ANG={D:-2.356,I:-0.785,S:0.785,C:2.356};
+  const pt=(k,v)=>{const a=ANG[k],r=(v-1)/4*R+10;
+    return[+(cx+Math.cos(a)*r).toFixed(1),+(cy+Math.sin(a)*r).toFixed(1)]};
+  let rings="";
+  [.25,.5,.75,1].forEach(f=>{
+    const p=KEYS.map(k=>pt(k,1+f*4).join(",")).join(" ");
+    rings+=`<polygon points="${p}" fill="none" stroke="var(--line-2)" stroke-width="1"/>`;
+  });
+  const spokes=KEYS.map(k=>{const[x,y]=pt(k,5);
+    return`<line x1="${cx}" y1="${cy}" x2="${x}" y2="${y}" stroke="var(--line-2)" stroke-width="1"/>`}).join("");
+  const poly=KEYS.map(k=>pt(k,sc[k]).join(",")).join(" ");
+  const dots=KEYS.map(k=>{const[x,y]=pt(k,sc[k]);
+    return`<circle cx="${x}" cy="${y}" r="4.5" fill="${HEX[k]}"/>`}).join("");
+  const lbl=KEYS.map(k=>{const[x,y]=pt(k,5.75);
+    return`<text x="${x}" y="${y+5}" text-anchor="middle" font-size="15" font-weight="700" fill="${TXT[k]}">${k}</text>`}).join("");
+  const ax=`<text x="120" y="14" text-anchor="middle" font-size="10" font-weight="600" letter-spacing="1.4" fill="var(--text-3)">ACTIVE</text>
+    <text x="120" y="236" text-anchor="middle" font-size="10" font-weight="600" letter-spacing="1.4" fill="var(--text-3)">REFLECTIVE</text>
+    <text x="4" y="128" text-anchor="start" font-size="10" font-weight="600" letter-spacing="1.4" fill="var(--text-3)">TASK</text>
+    <text x="236" y="128" text-anchor="end" font-size="10" font-weight="600" letter-spacing="1.4" fill="var(--text-3)">PEOPLE</text>`;
+  $("radar").innerHTML=`<defs><linearGradient id="rg" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="${HEX.D}" stop-opacity=".55"/><stop offset=".38" stop-color="${HEX.I}" stop-opacity=".55"/>
+    <stop offset=".7" stop-color="${HEX.S}" stop-opacity=".55"/><stop offset="1" stop-color="${HEX.C}" stop-opacity=".55"/>
+  </linearGradient></defs>${rings}${spokes}
+  <polygon points="${poly}" fill="url(#rg)" stroke="var(--text-3)" stroke-width="1.5" stroke-linejoin="round"/>${dots}${lbl}${ax}`;
+}
+$("retake").onclick=()=>{show("intro")};
+$("dl").onclick=()=>{
+  if(typeof html2canvas==="undefined"){toast("แคปหน้าจอการ์ดนี้ได้เลย");return}
+  $("dl").textContent="กำลังสร้างรูป…";
+  html2canvas($("story"),{scale:3,backgroundColor:null,useCORS:true}).then(cv=>{
+    const a=document.createElement("a");
+    a.download="DISC-"+state.name+".png";a.href=cv.toDataURL("image/png");a.click();
+    $("dl").textContent="บันทึกการ์ดเป็นรูปภาพ";toast("บันทึกรูปแล้ว");
+  }).catch(()=>{$("dl").textContent="บันทึกการ์ดเป็นรูปภาพ";toast("แคปหน้าจอการ์ดนี้ได้เลย")});
+};
+
+/* ---------------- storage ---------------- */
+const LS="disc_results_v1";
+function encode(o){return btoa(unescape(encodeURIComponent(JSON.stringify(o))))}
+function decode(s){return JSON.parse(decodeURIComponent(escape(atob(s))))}
+function readLocal(){try{return JSON.parse(localStorage.getItem(LS))||[]}catch(e){return[]}}
+function writeLocal(a){try{localStorage.setItem(LS,JSON.stringify(a))}catch(e){}}
+function saveLocal(rec){rec.id=rec.id||(Date.now().toString(36)+Math.random().toString(36).slice(2,7));
+  const a=readLocal();a.push(rec);writeLocal(a)}
+function pushRemote(rec){
+  if(!SYNC_URL)return;
+  fetch(SYNC_URL,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},
+    body:JSON.stringify({name:rec.n,room:rec.r,answers:rec.a,scores:rec.s,style:rec.p,primary:rec.pk})}).catch(()=>{});
+}
+async function fetchRemote(){
+  if(!SYNC_URL)return null;
+  try{
+    const r=await fetch(SYNC_URL,{cache:"no-store"});
+    const j=await r.json();
+    return (j.rows||j||[]).map(x=>({n:x.name,r:(x.room||"").toString().toUpperCase(),a:x.answers,
+      s:x.scores||score(String(x.answers).split("").map(Number)),p:x.style,pk:x.primary,t:x.t||0}));
+  }catch(e){return null}
+}
+
+/* ---------------- teacher ---------------- */
+let ALL=[], tRoom="";
+async function loadRows(){
+  const remote=await fetchRemote();
+  if(remote){ALL=remote;$("tSubtitle").textContent="รวมผลจากทุกเครื่องอัตโนมัติ ตามรหัสห้อง"}
+  else{ALL=readLocal();$("tSubtitle").textContent="สรุปผลตามรหัสห้อง จากข้อมูลในเครื่องนี้"}
+  ALL=ALL.filter(r=>r&&r.s);
+}
+function roomsOf(){
+  const m={};ALL.forEach(r=>{const k=(r.r||"ไม่ระบุห้อง").toUpperCase();m[k]=(m[k]||0)+1});
+  return Object.entries(m).sort((a,b)=>b[1]-a[1]);
+}
+function shareCard(){
+  const box=$("shareBox");
+  if(!tRoom){box.style.display="none";return}
+  const link=location.origin+location.pathname+"?room="+encodeURIComponent(tRoom);
+  box.style.display="block";
+  $("shareLink").textContent=link;
+  $("qr").src="https://api.qrserver.com/v1/create-qr-code/?size=264x264&margin=6&data="+encodeURIComponent(link);
+  $("copyLink").onclick=()=>navigator.clipboard.writeText(link).then(()=>toast("คัดลอกลิงก์แล้ว"));
+}
+async function renderTeacher(reload=true){
+  if(reload)await loadRows();
+  $("roomChips").innerHTML=roomsOf().map(([k,c])=>
+    `<button data-r="${esc(k)}" class="${k===tRoom?"on":""}">${esc(k)} · ${c}</button>`).join("")
+    || `<span style="font-size:13px;color:var(--text-3)">ยังไม่มีห้องใดมีผู้ตอบ</span>`;
+  const rows=tRoom?ALL.filter(r=>(r.r||"ไม่ระบุห้อง").toUpperCase()===tRoom):[];
+  shareCard();
+  const n=rows.length;
+  $("kTotal").textContent=n;
+  const cnt={D:0,I:0,S:0,C:0};
+  rows.forEach(r=>{const k=r.pk||(r.p||"D")[0].toUpperCase();if(cnt[k]!==undefined)cnt[k]++});
+  const top=KEYS.slice().sort((a,b)=>cnt[b]-cnt[a])[0];
+  $("kTop").textContent=n?STYLE[top].emoji+" "+top+" ("+cnt[top]+")":"–";
+  $("kTop").style.color=n?TXT[top]:"";
+
+  $("distEmpty").style.display=n?"none":"block";
+  $("distEmpty").textContent=tRoom?"ห้อง "+tRoom+" ยังไม่มีผู้ตอบ":"เลือกหรือพิมพ์รหัสห้องด้านบนก่อน";
+  $("dist").innerHTML=!n?"":KEYS.map(k=>{
+    const p=n?cnt[k]/n*100:0;
+    return `<div class="dcol"><div class="key" style="background:${HEX[k]};color:${CHIPFG[k]}">${k}</div>
+      <div class="body"><div class="lbl"><span>${STYLE[k].emoji} ${STYLE[k].animal} · ${STYLE[k].name}</span><span><b>${cnt[k]} คน</b> · ${p.toFixed(0)}%</span></div>
+      <div class="bar"><span style="background:${HEX[k]};width:${p}%"></span></div></div></div>`;
+  }).join("");
+
+  const avg={};KEYS.forEach(k=>avg[k]=n?rows.reduce((s,r)=>s+(+r.s[k]||0),0)/n:0);
+  $("avgBars").innerHTML=KEYS.map(k=>
+    `<div class="bar-row"><div class="top"><span class="k" style="color:${TXT[k]}">${k}</span>
+      <span class="nm">${STYLE[k].emoji} ${STYLE[k].th}</span><span class="lv">${n?level(avg[k]):"–"}</span>
+      <span class="v">${n?avg[k].toFixed(2):"–"}</span></div>
+      <div class="bar"><span style="background:${HEX[k]};width:${n?(avg[k]-1)/4*100:0}%"></span></div></div>`).join("");
+
+  const tb=$("tbl").querySelector("tbody");
+  $("tblEmpty").style.display=n?"none":"block";
+  $("tbl").style.display=n?"table":"none";
+  tb.innerHTML=rows.slice().reverse().map(r=>{
+    const k=r.pk||(r.p||"D")[0].toUpperCase();
+    return `<tr><td>${esc(r.n)}</td><td><span class="tag" style="background:${HEX[k]};color:${CHIPFG[k]}">${STYLE[k].emoji} ${esc(r.p||k)}</span></td>
+      <td>${(+r.s.D).toFixed(2)}</td><td>${(+r.s.I).toFixed(2)}</td><td>${(+r.s.S).toFixed(2)}</td><td>${(+r.s.C).toFixed(2)}</td>
+      <td>${r.id?`<button class="del" data-id="${esc(r.id)}" title="ลบรายการนี้">✕</button>`:""}</td></tr>`;
+  }).join("");
+  window._rows=rows;
+}
+function esc(s){return String(s??"").replace(/[<>&]/g,c=>({"<":"&lt;",">":"&gt;","&":"&amp;"}[c]))}
+$("roomChips").addEventListener("click",e=>{
+  const b=e.target.closest("button[data-r]");if(!b)return;
+  tRoom=b.dataset.r;$("tRoom").value=tRoom;renderTeacher(false);
+});
+$("tGo").onclick=()=>{
+  tRoom=$("tRoom").value.trim().toUpperCase();
+  if(!tRoom){toast("พิมพ์รหัสห้องก่อน");return}
+  renderTeacher();
+};
+$("tRoom").addEventListener("keydown",e=>{if(e.key==="Enter")$("tGo").click()});
+
+$("importBtn").onclick=()=>{
+  const lines=$("paste").value.split(/\s+/).filter(Boolean);let ok=0;
+  lines.forEach(l=>{
+    try{
+      const o=decode(l.replace(/^DISC1\./,""));
+      const ans=String(o.a).split("").map(Number);
+      if(ans.length!==20||ans.some(v=>!v))throw 0;
+      const sc=score(ans),pr=profile(sc);
+      saveLocal({n:o.n||"ไม่ระบุชื่อ",r:(o.r||"").toUpperCase(),a:o.a,s:sc,p:pr.label,pk:pr.primary,t:Date.now()});ok++;
+    }catch(e){}
+  });
+  $("paste").value="";renderTeacher();
+  toast(ok?"เพิ่มแล้ว "+ok+" คน":"ไม่พบรหัสที่ถูกต้อง");
+};
+$("clear").onclick=()=>{
+  if(!tRoom){toast("เลือกห้องก่อน");return}
+  if(!confirm("ลบผลของห้อง "+tRoom+" ในเครื่องนี้?"))return;
+  writeLocal(readLocal().filter(r=>(r.r||"ไม่ระบุห้อง").toUpperCase()!==tRoom));
+  renderTeacher();toast("ล้างข้อมูลห้อง "+tRoom+" แล้ว");
+};
+$("tbl").addEventListener("click",e=>{
+  const b=e.target.closest(".del");if(!b)return;
+  writeLocal(readLocal().filter(r=>r.id!==b.dataset.id));
+  renderTeacher();toast("ลบรายการแล้ว");
+});
+$("dedupe").onclick=()=>{
+  const a=readLocal(),seen=new Set(),keep=[];
+  a.forEach(r=>{const k=[r.n,(r.r||"").toUpperCase(),r.a].join("|");
+    if(seen.has(k))return; seen.add(k); keep.push(r)});
+  const gone=a.length-keep.length;
+  if(!gone){toast("ไม่พบรายการซ้ำ");return}
+  if(!confirm("พบรายการซ้ำ "+gone+" รายการ (ชื่อ ห้อง และคำตอบเหมือนกันทุกข้อ) ลบออกไหม?"))return;
+  writeLocal(keep);renderTeacher();toast("ลบรายการซ้ำ "+gone+" รายการแล้ว");
+};
+$("csv").onclick=()=>{
+  const rows=window._rows||[];
+  if(!rows.length){toast("ยังไม่มีข้อมูล");return}
+  const head="ชื่อ,ห้อง,สไตล์,สัตว์,D,I,S,C\n";
+  const body=rows.map(r=>[r.n,r.r||"",r.p,(STYLE[r.pk]||STYLE.D).animal,r.s.D,r.s.I,r.s.S,r.s.C].map(v=>`"${String(v).replace(/"/g,'""')}"`).join(",")).join("\n");
+  const b=new Blob(["\uFEFF"+head+body],{type:"text/csv;charset=utf-8"});
+  const a=document.createElement("a");a.href=URL.createObjectURL(b);a.download="disc-"+(tRoom||"class")+".csv";a.click();
+};
+let poll=null;
+function openTeacher(){
+  if(TEACHER_PIN && prompt("รหัสผ่านผู้สอน")!==TEACHER_PIN){toast("รหัสไม่ถูกต้อง");return}
+  show("teacher");
+  const q=new URLSearchParams(location.search).get("room");
+  if(q&&!tRoom){tRoom=q.toUpperCase();$("tRoom").value=tRoom}
+  renderTeacher();
+  clearInterval(poll);
+  if(SYNC_URL)poll=setInterval(()=>{if(screens.teacher.classList.contains("on"))renderTeacher()},20000);
+}
+$("toTeacher").onclick=()=>{location.hash="teacher"};
+$("toIntro").onclick=()=>{clearInterval(poll);location.hash="";show("intro")};
+addEventListener("hashchange",()=>{location.hash==="#teacher"?openTeacher():(clearInterval(poll),show("intro"))});
+if(location.hash==="#teacher")openTeacher();
+$("syncNote").textContent = SYNC_URL
+  ? "เชื่อมกับ Google Sheet แล้ว ผลจากทุกเครื่องจะรวมตามรหัสห้องและรีเฟรชเองทุก 20 วินาที"
+  : "ยังไม่ได้ตั้งค่า SYNC_URL จึงรวมผลได้เฉพาะที่บันทึกในเครื่องนี้ หรือที่วางรหัสเข้ามา";
+/* รหัสห้องจากลิงก์ ?room=XXX */
+(()=>{const q=new URLSearchParams(location.search).get("room");if(q)$("rm").value=q.toUpperCase()})();
+</script>
+</body>
+</html>
