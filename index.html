@@ -315,7 +315,7 @@ textarea{width:100%;min-height:96px;background:var(--card);border:1px solid var(
     <button class="btn" id="dl">บันทึกการ์ดเป็นรูปภาพ</button>
     <button class="btn ghost mini" id="retake">ทำแบบประเมินใหม่</button>
     <div id="codeBox" style="margin-top:16px;display:none">
-      <p style="font-size:13.5px;color:var(--text-2);margin-bottom:8px">ส่งรหัสนี้ให้อาจารย์เพื่อรวมผลของห้อง</p>
+      <p id="codeNote" style="font-size:13.5px;color:var(--text-2);margin-bottom:8px">ส่งรหัสนี้ให้อาจารย์เพื่อรวมผลของห้อง</p>
       <div class="code" id="codeText"></div>
       <button class="btn ghost mini" id="copyCode">คัดลอกรหัส</button>
     </div>
@@ -329,6 +329,7 @@ textarea{width:100%;min-height:96px;background:var(--card);border:1px solid var(
     <div class="eyebrow">Class Dashboard</div>
     <h1>ภาพรวมของห้องเรียน</h1>
     <p id="tSubtitle">สรุปการกระจายตัวของแนวโน้ม D / I / S / C ในกลุ่ม</p>
+    <div class="live" id="syncStat" style="display:none"><i></i><span></span></div>
   </div>
 
   <div class="card">
@@ -403,7 +404,7 @@ textarea{width:100%;min-height:96px;background:var(--card);border:1px solid var(
    ข้ามเครื่องอัตโนมัติ (ดูวิธีทำใน README.md) ถ้าเว้นว่างไว้
    ระบบจะใช้การเก็บในเครื่อง + วิธีวางรหัสแทน
    ============================================================ */
-const SYNC_URL = "";
+const SYNC_URL = "https://script.google.com/macros/s/AKfycbzKXIf2DwGF_cZUxWpKSBb_IQoy4vLOEySJf0-C0OWygi-UwTW6Wbm1zSSkfTZPVYDKxg/exec";
 const TEACHER_PIN = "";   // เว้นว่าง = เข้าแดชบอร์ดได้เลย / ใส่เลข = ต้องกรอกก่อนเข้า
 
 /* ---------------- ข้อคำถาม ---------------- */
@@ -550,9 +551,14 @@ $("start").onclick=()=>{
 function finish(){
   const sc=score(state.ans), pr=profile(sc);
   const rec={n:state.name,r:state.room,a:state.ans.join(""),s:sc,p:pr.label,pk:pr.primary,t:Date.now()};
-  saveLocal(rec); pushRemote(rec);
+  saveLocal(rec);
   renderResult(sc,pr);
   show("result");
+  if(SYNC_URL) pushRemote(rec).then(ok=>{
+    if(ok)return;
+    $("codeBox").style.display="block";
+    $("codeNote").textContent="ส่งผลอัตโนมัติไม่สำเร็จ กรุณาคัดลอกรหัสนี้ส่งให้อาจารย์";
+  });
 }
 function renderResult(sc,pr){
   const P=STYLE[pr.primary], S2=STYLE[pr.secondary];
@@ -654,9 +660,10 @@ function writeLocal(a){try{localStorage.setItem(LS,JSON.stringify(a))}catch(e){}
 function saveLocal(rec){rec.id=rec.id||(Date.now().toString(36)+Math.random().toString(36).slice(2,7));
   const a=readLocal();a.push(rec);writeLocal(a)}
 function pushRemote(rec){
-  if(!SYNC_URL)return;
-  fetch(SYNC_URL,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},
-    body:JSON.stringify({name:rec.n,room:rec.r,answers:rec.a,scores:rec.s,style:rec.p,primary:rec.pk})}).catch(()=>{});
+  if(!SYNC_URL)return Promise.resolve(false);
+  return fetch(SYNC_URL,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},
+    body:JSON.stringify({name:rec.n,room:rec.r,answers:rec.a,scores:rec.s,style:rec.p,primary:rec.pk})})
+    .then(r=>r.ok).catch(()=>false);
 }
 async function fetchRemote(){
   if(!SYNC_URL)return null;
@@ -671,9 +678,22 @@ async function fetchRemote(){
 /* ---------------- teacher ---------------- */
 let ALL=[], tRoom="";
 async function loadRows(){
+  const st=$("syncStat");
+  if(SYNC_URL){st.style.display="inline-flex";st.querySelector("span").textContent="กำลังเชื่อมต่อ…";st.querySelector("i").style.background="var(--i)"}
   const remote=await fetchRemote();
-  if(remote){ALL=remote;$("tSubtitle").textContent="รวมผลจากทุกเครื่องอัตโนมัติ ตามรหัสห้อง"}
-  else{ALL=readLocal();$("tSubtitle").textContent="สรุปผลตามรหัสห้อง จากข้อมูลในเครื่องนี้"}
+  if(remote){
+    ALL=remote;
+    $("tSubtitle").textContent="รวมผลจากทุกเครื่องอัตโนมัติ ตามรหัสห้อง";
+    st.querySelector("i").style.background="var(--c)";
+    st.querySelector("span").textContent="เชื่อมต่อ Google Sheet แล้ว · "+remote.length+" รายการ · อัปเดตอัตโนมัติทุก 20 วินาที";
+  }else{
+    ALL=readLocal();
+    $("tSubtitle").textContent="สรุปผลตามรหัสห้อง จากข้อมูลในเครื่องนี้";
+    if(SYNC_URL){
+      st.querySelector("i").style.background="var(--d)";
+      st.querySelector("span").textContent="เชื่อมต่อ Google Sheet ไม่ได้ กำลังแสดงข้อมูลในเครื่องแทน";
+    }
+  }
   ALL=ALL.filter(r=>r&&r.s);
 }
 function roomsOf(){
