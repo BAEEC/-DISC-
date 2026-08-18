@@ -46,6 +46,10 @@ input{font-family:inherit;font-size:inherit;color:inherit}
 h1,h2,h3{margin:0;font-weight:600;letter-spacing:-.02em;line-height:1.2}
 p{margin:0}
 
+#teacherFab{position:fixed;top:calc(14px + env(safe-area-inset-top,0px));right:14px;z-index:60;
+  background:var(--card);border:1px solid var(--line);border-radius:999px;padding:9px 16px;
+  font-size:14px;font-weight:600;box-shadow:var(--shadow);transition:transform .18s var(--ease)}
+#teacherFab:active{transform:scale(.94)}
 .wrap{max-width:680px;margin:0 auto;padding:0 20px calc(40px + var(--safe-b))}
 .screen{display:none;animation:fade .45s var(--ease)}
 .screen.on{display:block}
@@ -208,6 +212,10 @@ textarea{width:100%;min-height:96px;background:var(--card);border:1px solid var(
   padding:13px 14px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12.5px;color:var(--text);outline:none;resize:vertical}
 .code{background:var(--card-2);border-radius:var(--r-sm);padding:13px 14px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;
   font-size:12.5px;word-break:break-all;color:var(--text-2);border:1px solid var(--line-2)}
+.sendbox{background:var(--card);border-radius:var(--r);padding:22px;box-shadow:var(--shadow)}
+.sendbox h3{font-size:17px;margin-bottom:6px}
+.sendbox p{font-size:14.5px;color:var(--text-2);margin-bottom:12px}
+.sendbox .code{margin-bottom:4px}
 .empty{text-align:center;color:var(--text-3);font-size:14.5px;padding:26px 0}
 .toast{position:fixed;left:50%;bottom:calc(24px + var(--safe-b));transform:translate(-50%,20px);
   background:var(--text);color:var(--bg);border-radius:999px;padding:11px 20px;font-size:14.5px;font-weight:500;
@@ -226,6 +234,8 @@ textarea{width:100%;min-height:96px;background:var(--card);border:1px solid var(
     <div class="count" id="count">0 / 20</div>
   </div>
 </div>
+
+<button id="teacherFab" title="แดชบอร์ดผู้สอน">👩‍🏫 ผู้สอน</button>
 
 <div class="wrap">
 
@@ -255,14 +265,14 @@ textarea{width:100%;min-height:96px;background:var(--card);border:1px solid var(
       <input id="nm" type="text" placeholder="เช่น มายด์" autocomplete="off" maxlength="24">
     </div>
     <div class="field" id="roomField">
-      <label for="rm">รหัสห้อง <span style="color:var(--text-3)">(อาจารย์เป็นผู้แจ้ง)</span></label>
+      <label for="rm">รหัสห้อง <span style="color:var(--text-3)">(ไม่ใส่ก็ได้)</span></label>
       <input id="rm" type="text" placeholder="เช่น SEC01" autocomplete="off" maxlength="16" style="text-transform:uppercase;letter-spacing:.08em;font-weight:600">
     </div>
     <button class="btn" id="start">เริ่มทำแบบประเมิน</button>
   </div>
 
   <p class="foot">แบบประเมินต้นแบบเพื่อการเรียนรู้และพัฒนาทีม • ไม่ใช่เครื่องมือวินิจฉัยทางจิตวิทยา<br>ไม่ใช่ Everything DiSC® และไม่ควรใช้คัดเลือกบุคคลหรือให้เกรด</p>
-  <div class="linkbar"><button id="toTeacher">แดชบอร์ดสำหรับผู้สอน →</button></div>
+  <button class="btn ghost mini" id="toTeacher" style="margin-top:18px">👩‍🏫 เปิดแดชบอร์ดสำหรับผู้สอน</button>
 </section>
 
 <!-- ============ QUIZ ============ -->
@@ -314,10 +324,14 @@ textarea{width:100%;min-height:96px;background:var(--card);border:1px solid var(
     </div>
     <button class="btn" id="dl">บันทึกการ์ดเป็นรูปภาพ</button>
     <button class="btn ghost mini" id="retake">ทำแบบประเมินใหม่</button>
-    <div id="codeBox" style="margin-top:16px;display:none">
-      <p id="codeNote" style="font-size:13.5px;color:var(--text-2);margin-bottom:8px">ส่งรหัสนี้ให้อาจารย์เพื่อรวมผลของห้อง</p>
-      <div class="code" id="codeText"></div>
-      <button class="btn ghost mini" id="copyCode">คัดลอกรหัส</button>
+    <div id="codeBox" style="margin-top:20px">
+      <div class="sendbox">
+        <h3>ส่งผลให้อาจารย์</h3>
+        <p id="codeNote">กดปุ่มแล้วส่งข้อความนี้เข้ากลุ่มไลน์ของห้องได้เลย</p>
+        <div class="code" id="codeText"></div>
+        <button class="btn" id="shareCode">ส่งรหัสให้อาจารย์</button>
+        <button class="btn ghost mini" id="copyCode">คัดลอกอย่างเดียว</button>
+      </div>
     </div>
   </div>
   <p class="foot">ผลนี้สะท้อนแนวโน้มพฤติกรรม ไม่ใช่การวัดความสามารถ ทุกสไตล์มีทั้งจุดแข็งและจุดที่ต้องระวัง</p>
@@ -329,7 +343,7 @@ textarea{width:100%;min-height:96px;background:var(--card);border:1px solid var(
     <div class="eyebrow">Class Dashboard</div>
     <h1>ภาพรวมของห้องเรียน</h1>
     <p id="tSubtitle">สรุปการกระจายตัวของแนวโน้ม D / I / S / C ในกลุ่ม</p>
-    <div class="live" id="syncStat" style="display:none"><i></i><span></span></div>
+    <div class="live" id="syncStat" style="display:none"><i></i><span></span><button id="refresh" style="color:var(--text);font-weight:600;font-size:12.5px;text-decoration:underline">รีเฟรช</button></div>
   </div>
 
   <div class="card">
@@ -384,9 +398,9 @@ textarea{width:100%;min-height:96px;background:var(--card);border:1px solid var(
   </div>
 
   <div class="card">
-    <h3>เพิ่มผลด้วยรหัส</h3>
-    <p style="color:var(--text-2);font-size:14.5px;margin-bottom:12px">วางรหัสที่นักศึกษาส่งมา ครั้งละหลายรหัสได้ โดยขึ้นบรรทัดใหม่</p>
-    <textarea id="paste" placeholder="DISC1.xxxxxxxx&#10;DISC1.yyyyyyyy"></textarea>
+    <h3>รับผลจากนักศึกษา</h3>
+    <p style="color:var(--text-2);font-size:14.5px;margin-bottom:12px">เปิดกลุ่มไลน์ กดเลือกข้อความทั้งหมด คัดลอก แล้วมาวางที่นี่ ระบบจะดึงเฉพาะรหัสออกมาเอง ข้อความอื่นและรหัสซ้ำจะถูกข้าม</p>
+    <textarea id="paste" placeholder="วางข้อความจากกลุ่มไลน์ทั้งก้อนได้เลย ระบบจะหยิบเฉพาะรหัสเอง"></textarea>
     <button class="btn ghost mini" id="importBtn">เพิ่มเข้าห้อง</button>
   </div>
 
@@ -404,7 +418,14 @@ textarea{width:100%;min-height:96px;background:var(--card);border:1px solid var(
    ข้ามเครื่องอัตโนมัติ (ดูวิธีทำใน README.md) ถ้าเว้นว่างไว้
    ระบบจะใช้การเก็บในเครื่อง + วิธีวางรหัสแทน
    ============================================================ */
-const SYNC_URL = "https://script.google.com/macros/s/AKfycbzKXIf2DwGF_cZUxWpKSBb_IQoy4vLOEySJf0-C0OWygi-UwTW6Wbm1zSSkfTZPVYDKxg/exec";
+/* ============================================================
+   ที่เก็บข้อมูลกลาง — วางลิงก์ตรงนี้เพื่อให้ทุกเครื่องเห็นข้อมูลชุดเดียวกัน
+   รองรับ 2 แบบ ระบบตรวจให้เอง:
+   • Firebase  เช่น  https://ชื่อโปรเจกต์-default-rtdb.asia-southeast1.firebasedatabase.app
+   • Apps Script เช่น  https://script.google.com/macros/s/xxxxx/exec
+   ถ้าเว้นว่าง จะเก็บในเครื่องนี้เครื่องเดียว และใช้วิธีส่งรหัสทางไลน์แทน
+   ============================================================ */
+const SYNC_URL = "https://script.google.com/macros/s/AKfycbw9urbYFsD3PAtt4tffK_NZKarTBB6fNjEsHctpzuonu5sbxp1jn-AQo8dq8-tvnBS4YQ/exec";
 const TEACHER_PIN = "";   // เว้นว่าง = เข้าแดชบอร์ดได้เลย / ใส่เลข = ต้องกรอกก่อนเข้า
 
 /* ---------------- ข้อคำถาม ---------------- */
@@ -506,6 +527,7 @@ function show(n){
   Object.values(screens).forEach(s=>s.classList.remove("on"));
   screens[n].classList.add("on");
   $("topbar").style.display=n==="quiz"?"block":"none";
+  $("teacherFab").style.display=n==="intro"?"block":"none";
   window.scrollTo({top:0,behavior:"instant"});
 }
 function toast(m){const t=$("toast");t.textContent=m;t.classList.add("on");clearTimeout(t._x);t._x=setTimeout(()=>t.classList.remove("on"),2200)}
@@ -538,10 +560,8 @@ $("scale").addEventListener("click",e=>{
 });
 $("back").onclick=()=>{if(state.i>0){state.i--;renderQ()}};
 $("start").onclick=()=>{
-  const room=$("rm").value.trim().toUpperCase();
-  if(!room){toast("กรอกรหัสห้องที่อาจารย์แจ้งก่อน");$("rm").focus();return}
   state.name=$("nm").value.trim()||"ไม่ระบุชื่อ";
-  state.room=room;
+  state.room=$("rm").value.trim().toUpperCase()||"ห้องเรียน";
   state.i=0;state.ans=new Array(20).fill(0);state.locked=false;
   $("scale").style.pointerEvents="";
   show("quiz");renderQ();
@@ -554,7 +574,7 @@ function finish(){
   saveLocal(rec);
   renderResult(sc,pr);
   show("result");
-  if(SYNC_URL) pushRemote(rec).then(ok=>{
+  if(CLOUD) pushRemote(rec).then(ok=>{
     if(ok)return;
     $("codeBox").style.display="block";
     $("codeNote").textContent="ส่งผลอัตโนมัติไม่สำเร็จ กรุณาคัดลอกรหัสนี้ส่งให้อาจารย์";
@@ -607,10 +627,15 @@ function renderResult(sc,pr){
     `<div class="sb"><b>${k}</b><span class="t"><i style="width:${(sc[k]-1)/4*100}%"></i></span><span class="v">${sc[k].toFixed(2)}</span></div>`).join("");
   $("stFoot").textContent="DISC Behavioral Strengths Profile · Short Form 20 Items";
 
-  const code="DISC1."+encode({n:state.name,r:state.room,a:state.ans.join("")});
+  const code=makeCode(state.name,state.room,state.ans.join(""));
+  const msg=state.name+" · "+pr.label+" "+P.emoji+"\n"+code;
   $("codeText").textContent=code;
-  $("codeBox").style.display = SYNC_URL ? "none" : "block";
-  $("copyCode").onclick=()=>{navigator.clipboard.writeText(code).then(()=>toast("คัดลอกรหัสแล้ว"))};
+  $("codeBox").style.display = CLOUD ? "none" : "block";
+  $("copyCode").onclick=()=>navigator.clipboard.writeText(msg).then(()=>toast("คัดลอกแล้ว ไปวางในกลุ่มไลน์ได้เลย"));
+  $("shareCode").onclick=()=>{
+    if(navigator.share){navigator.share({text:msg}).catch(()=>{})}
+    else navigator.clipboard.writeText(msg).then(()=>toast("คัดลอกแล้ว ไปวางในกลุ่มไลน์ได้เลย"));
+  };
 }
 /* วางตำแหน่งตามวง DISC: D บนซ้าย · I บนขวา · S ล่างขวา · C ล่างซ้าย */
 function radar(sc){
@@ -653,25 +678,51 @@ $("dl").onclick=()=>{
 
 /* ---------------- storage ---------------- */
 const LS="disc_results_v1";
-function encode(o){return btoa(unescape(encodeURIComponent(JSON.stringify(o))))}
-function decode(s){return JSON.parse(decodeURIComponent(escape(atob(s))))}
+/* รหัสผล: DISC1.<base64 ของ ชื่อ|ห้อง|คำตอบ20หลัก> ไม่มีช่องว่าง วางปนข้อความอื่นได้ */
+function makeCode(name,room,ans){
+  const raw=[name.replace(/[|]/g,"/"),room,ans].join("|");
+  return "DISC1."+btoa(unescape(encodeURIComponent(raw))).replace(/=+$/,"");
+}
+function readCode(tok){
+  const b=tok.replace(/^DISC1\./,"");
+  const raw=decodeURIComponent(escape(atob(b+"===".slice((b.length+3)%4))));
+  const [n,r,a]=raw.split("|");
+  if(!/^[1-5]{20}$/.test(a||""))throw 0;
+  return {n:n||"ไม่ระบุชื่อ",r:(r||"ห้องเรียน").toUpperCase(),a};
+}
 function readLocal(){try{return JSON.parse(localStorage.getItem(LS))||[]}catch(e){return[]}}
 function writeLocal(a){try{localStorage.setItem(LS,JSON.stringify(a))}catch(e){}}
 function saveLocal(rec){rec.id=rec.id||(Date.now().toString(36)+Math.random().toString(36).slice(2,7));
   const a=readLocal();a.push(rec);writeLocal(a)}
+const CLOUD = SYNC_URL.replace(/\/+$/,"");
+const IS_FB = /firebase(io|database)/.test(CLOUD);
+const roomKey = r => (r||"ห้องเรียน").toUpperCase().replace(/[.#$\[\]\/]/g,"-");
+
 function pushRemote(rec){
-  if(!SYNC_URL)return Promise.resolve(false);
-  return fetch(SYNC_URL,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},
-    body:JSON.stringify({name:rec.n,room:rec.r,answers:rec.a,scores:rec.s,style:rec.p,primary:rec.pk})})
-    .then(r=>r.ok).catch(()=>false);
+  if(!CLOUD)return Promise.resolve(false);
+  const body={name:rec.n,room:roomKey(rec.r),answers:rec.a,scores:rec.s,style:rec.p,primary:rec.pk,t:Date.now()};
+  const url = IS_FB ? CLOUD+"/rooms/"+encodeURIComponent(roomKey(rec.r))+".json" : CLOUD;
+  return fetch(url,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},
+    body:JSON.stringify(body)}).then(r=>r.ok).catch(()=>false);
+}
+function toRow(x,id){
+  return {id:id,n:x.name,r:(x.room||"ห้องเรียน").toString().toUpperCase(),a:x.answers,
+    s:x.scores||score(String(x.answers).split("").map(Number)),p:x.style,pk:x.primary,t:x.t||0};
 }
 async function fetchRemote(){
-  if(!SYNC_URL)return null;
+  if(!CLOUD)return null;
   try{
-    const r=await fetch(SYNC_URL,{cache:"no-store"});
+    if(IS_FB){
+      const r=await fetch(CLOUD+"/rooms.json",{cache:"no-store"});
+      if(!r.ok)return null;
+      const j=await r.json()||{};
+      const out=[];
+      Object.values(j).forEach(room=>Object.values(room||{}).forEach(x=>{if(x&&x.answers)out.push(toRow(x))}));
+      return out;
+    }
+    const r=await fetch(CLOUD,{cache:"no-store"});
     const j=await r.json();
-    return (j.rows||j||[]).map(x=>({n:x.name,r:(x.room||"").toString().toUpperCase(),a:x.answers,
-      s:x.scores||score(String(x.answers).split("").map(Number)),p:x.style,pk:x.primary,t:x.t||0}));
+    return (j.rows||j||[]).map(x=>toRow(x));
   }catch(e){return null}
 }
 
@@ -679,22 +730,29 @@ async function fetchRemote(){
 let ALL=[], tRoom="";
 async function loadRows(){
   const st=$("syncStat");
-  if(SYNC_URL){st.style.display="inline-flex";st.querySelector("span").textContent="กำลังเชื่อมต่อ…";st.querySelector("i").style.background="var(--i)"}
+  if(CLOUD){st.style.display="inline-flex";st.querySelector("span").textContent="กำลังเชื่อมต่อ…";st.querySelector("i").style.background="var(--i)"}
   const remote=await fetchRemote();
+  const local=readLocal();
   if(remote){
-    ALL=remote;
-    $("tSubtitle").textContent="รวมผลจากทุกเครื่องอัตโนมัติ ตามรหัสห้อง";
+    /* รวมของกลางกับที่วางรหัสไว้ในเครื่อง แล้วตัดตัวซ้ำออก */
+    const seen=new Set(),merged=[];
+    remote.concat(local).forEach(r=>{
+      if(!r||!r.s)return;
+      const k=[r.n,(r.r||"").toUpperCase(),r.a].join("|");
+      if(seen.has(k))return; seen.add(k); merged.push(r);
+    });
+    ALL=merged;
+    $("tSubtitle").textContent="รวมผลจากทุกอุปกรณ์ ตามรหัสห้อง";
     st.querySelector("i").style.background="var(--c)";
-    st.querySelector("span").textContent="เชื่อมต่อ Google Sheet แล้ว · "+remote.length+" รายการ · อัปเดตอัตโนมัติทุก 20 วินาที";
+    st.querySelector("span").textContent="เชื่อมต่อแล้ว · ส่วนกลาง "+remote.length+" รายการ · อัปเดตเองทุก 20 วินาที";
   }else{
-    ALL=readLocal();
+    ALL=local.filter(r=>r&&r.s);
     $("tSubtitle").textContent="สรุปผลตามรหัสห้อง จากข้อมูลในเครื่องนี้";
-    if(SYNC_URL){
+    if(CLOUD){
       st.querySelector("i").style.background="var(--d)";
-      st.querySelector("span").textContent="เชื่อมต่อ Google Sheet ไม่ได้ กำลังแสดงข้อมูลในเครื่องแทน";
+      st.querySelector("span").textContent="ยังต่อส่วนกลางไม่ได้ กดรีเฟรชอีกครั้ง หรือแสดงข้อมูลในเครื่องไปก่อน";
     }
   }
-  ALL=ALL.filter(r=>r&&r.s);
 }
 function roomsOf(){
   const m={};ALL.forEach(r=>{const k=(r.r||"ไม่ระบุห้อง").toUpperCase();m[k]=(m[k]||0)+1});
@@ -711,10 +769,12 @@ function shareCard(){
 }
 async function renderTeacher(reload=true){
   if(reload)await loadRows();
-  $("roomChips").innerHTML=roomsOf().map(([k,c])=>
+  const list=roomsOf();
+  if(!tRoom&&list.length){tRoom=list[0][0];$("tRoom").value=tRoom}
+  $("roomChips").innerHTML=list.map(([k,c])=>
     `<button data-r="${esc(k)}" class="${k===tRoom?"on":""}">${esc(k)} · ${c}</button>`).join("")
     || `<span style="font-size:13px;color:var(--text-3)">ยังไม่มีห้องใดมีผู้ตอบ</span>`;
-  const rows=tRoom?ALL.filter(r=>(r.r||"ไม่ระบุห้อง").toUpperCase()===tRoom):[];
+  const rows=tRoom?ALL.filter(r=>(r.r||"ห้องเรียน").toUpperCase()===tRoom):[];
   shareCard();
   const n=rows.length;
   $("kTotal").textContent=n;
@@ -764,23 +824,27 @@ $("tGo").onclick=()=>{
 $("tRoom").addEventListener("keydown",e=>{if(e.key==="Enter")$("tGo").click()});
 
 $("importBtn").onclick=()=>{
-  const lines=$("paste").value.split(/\s+/).filter(Boolean);let ok=0;
-  lines.forEach(l=>{
+  const found=$("paste").value.match(/DISC1\.[A-Za-z0-9+/=]+/g)||[];
+  const have=new Set(readLocal().map(r=>[r.n,r.r,r.a].join("|")));
+  let ok=0,dup=0;
+  found.forEach(tok=>{
     try{
-      const o=decode(l.replace(/^DISC1\./,""));
-      const ans=String(o.a).split("").map(Number);
-      if(ans.length!==20||ans.some(v=>!v))throw 0;
-      const sc=score(ans),pr=profile(sc);
-      saveLocal({n:o.n||"ไม่ระบุชื่อ",r:(o.r||"").toUpperCase(),a:o.a,s:sc,p:pr.label,pk:pr.primary,t:Date.now()});ok++;
+      const o=readCode(tok);
+      const key=[o.n,o.r,o.a].join("|");
+      if(have.has(key)){dup++;return}
+      have.add(key);
+      const sc=score(o.a.split("").map(Number)),pr=profile(sc);
+      saveLocal({n:o.n,r:o.r,a:o.a,s:sc,p:pr.label,pk:pr.primary,t:Date.now()});ok++;
     }catch(e){}
   });
   $("paste").value="";renderTeacher();
-  toast(ok?"เพิ่มแล้ว "+ok+" คน":"ไม่พบรหัสที่ถูกต้อง");
+  toast(ok? "เพิ่มแล้ว "+ok+" คน"+(dup?" (ข้ามซ้ำ "+dup+")":"")
+          : dup? "ทุกรายการเคยเพิ่มไปแล้ว" : "ไม่พบรหัสในข้อความที่วาง");
 };
 $("clear").onclick=()=>{
   if(!tRoom){toast("เลือกห้องก่อน");return}
   if(!confirm("ลบผลของห้อง "+tRoom+" ในเครื่องนี้?"))return;
-  writeLocal(readLocal().filter(r=>(r.r||"ไม่ระบุห้อง").toUpperCase()!==tRoom));
+  writeLocal(readLocal().filter(r=>(r.r||"ห้องเรียน").toUpperCase()!==tRoom));
   renderTeacher();toast("ล้างข้อมูลห้อง "+tRoom+" แล้ว");
 };
 $("tbl").addEventListener("click",e=>{
@@ -813,15 +877,18 @@ function openTeacher(){
   if(q&&!tRoom){tRoom=q.toUpperCase();$("tRoom").value=tRoom}
   renderTeacher();
   clearInterval(poll);
-  if(SYNC_URL)poll=setInterval(()=>{if(screens.teacher.classList.contains("on"))renderTeacher()},20000);
+  if(CLOUD)poll=setInterval(()=>{if(screens.teacher.classList.contains("on"))renderTeacher()},20000);
 }
-$("toTeacher").onclick=()=>{location.hash="teacher"};
-$("toIntro").onclick=()=>{clearInterval(poll);location.hash="";show("intro")};
+function goTeacher(){ if(location.hash!=="#teacher")history.replaceState(null,"","#teacher"); openTeacher(); }
+$("refresh").onclick=()=>{toast("กำลังดึงข้อมูล…");renderTeacher()};
+$("toTeacher").onclick=goTeacher;
+$("teacherFab").onclick=goTeacher;
+$("toIntro").onclick=()=>{clearInterval(poll);history.replaceState(null,"",location.pathname);show("intro")};
 addEventListener("hashchange",()=>{location.hash==="#teacher"?openTeacher():(clearInterval(poll),show("intro"))});
 if(location.hash==="#teacher")openTeacher();
-$("syncNote").textContent = SYNC_URL
-  ? "เชื่อมกับ Google Sheet แล้ว ผลจากทุกเครื่องจะรวมตามรหัสห้องและรีเฟรชเองทุก 20 วินาที"
-  : "ยังไม่ได้ตั้งค่า SYNC_URL จึงรวมผลได้เฉพาะที่บันทึกในเครื่องนี้ หรือที่วางรหัสเข้ามา";
+$("syncNote").textContent = CLOUD
+  ? "เชื่อมที่เก็บข้อมูลกลางแล้ว ทุกอุปกรณ์เห็นข้อมูลชุดเดียวกัน แยกตามรหัสห้อง รีเฟรชเองทุก 20 วินาที"
+  : "ยังไม่ได้ตั้งค่าที่เก็บข้อมูลกลาง ข้อมูลจึงอยู่เฉพาะในเครื่องนี้ ใช้วิธีวางรหัสจากไลน์แทนได้";
 /* รหัสห้องจากลิงก์ ?room=XXX */
 (()=>{const q=new URLSearchParams(location.search).get("room");if(q)$("rm").value=q.toUpperCase()})();
 </script>
