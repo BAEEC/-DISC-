@@ -258,6 +258,28 @@ details.more summary{cursor:pointer;font-size:14px;color:var(--text-2);list-styl
 details.more summary::-webkit-details-marker{display:none}
 details.more summary::after{content:" ▾"}
 details.more[open] summary::after{content:" ▴"}
+.lock{text-align:center;padding:16vh 0 0;max-width:340px;margin:0 auto}
+.lock .lk{font-size:40px}
+.lock h2{font-size:26px;margin-top:14px}
+.lock p{color:var(--text-2);font-size:15px;margin-top:6px}
+.lock input{width:100%;margin-top:22px;background:var(--card);border:1px solid var(--line);
+  border-radius:var(--r-sm);padding:16px;text-align:center;font-size:22px;letter-spacing:.5em;
+  font-weight:600;outline:none;transition:border-color .2s,box-shadow .2s}
+.lock input:focus{border-color:var(--s);box-shadow:0 0 0 4px color-mix(in srgb,var(--s) 15%,transparent)}
+.lock input.bad{border-color:var(--d);animation:shake .4s}
+@keyframes shake{25%{transform:translateX(-7px)}75%{transform:translateX(7px)}}
+.chart{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;align-items:end;height:230px;padding-top:8px}
+.chart .col{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;gap:8px}
+.chart .n{font-size:23px;font-weight:700;letter-spacing:-.02em;font-variant-numeric:tabular-nums;line-height:1}
+.chart .pc{font-size:12px;color:var(--text-3);margin-top:-4px}
+.chart .stem{width:100%;max-width:64px;border-radius:12px 12px 4px 4px;min-height:5px;
+  transition:height .8s var(--ease)}
+.chart .ft{text-align:center;line-height:1.25}
+.chart .ft .em{font-size:22px;display:block}
+.chart .ft .k{font-size:14px;font-weight:700}
+.chart .ft .an{font-size:11.5px;color:var(--text-2);display:block}
+@media (max-width:380px){.chart{gap:6px;height:210px}.chart .n{font-size:20px}.chart .ft .em{font-size:19px}}
+#tools>summary{font-size:14.5px;color:var(--text-3);text-align:center}
 #story .st-key{font-size:60px}
 #story .st-facets{margin-top:14px;font-size:11.5px;opacity:.9;line-height:1.6}
 </style>
@@ -391,77 +413,76 @@ details.more[open] summary::after{content:" ▴"}
   <p class="foot">ผลนี้สะท้อนแนวโน้มพฤติกรรม ไม่ใช่การวัดความสามารถ ทุกสไตล์มีทั้งจุดแข็งและจุดที่ต้องระวัง</p>
 </section>
 
+<!-- ============ LOCK ============ -->
+<section class="screen" id="s-lock">
+  <div class="lock">
+    <div class="lk">🔒</div>
+    <h2>สำหรับผู้สอน</h2>
+    <p>กรอกรหัสผ่านเพื่อดูภาพรวมของห้องเรียน</p>
+    <input id="pin" type="password" inputmode="numeric" autocomplete="off" maxlength="12" placeholder="••••••">
+    <button class="btn" id="pinGo">เข้าสู่แดชบอร์ด</button>
+    <button class="btn ghost mini" id="pinBack">← กลับหน้าแบบประเมิน</button>
+  </div>
+</section>
+
 <!-- ============ TEACHER ============ -->
 <section class="screen" id="s-teacher">
   <div class="t-head">
     <div class="eyebrow">Class Dashboard</div>
-    <h1>ภาพรวมของห้องเรียน</h1>
-    <p id="tSubtitle">สรุปการกระจายตัวของแนวโน้ม D / I / S / C ในกลุ่ม</p>
+    <h1 id="tTitle">ภาพรวมของห้องเรียน</h1>
     <div class="live" id="syncStat" style="display:none"><i></i><span></span><button id="refresh" style="color:var(--text);font-weight:600;font-size:12.5px;text-decoration:underline">รีเฟรช</button></div>
   </div>
 
-  <div class="card">
-    <h3>เลือกห้อง</h3>
-    <div class="roompick">
-      <input id="tRoom" type="text" placeholder="รหัสห้อง เช่น SEC01" autocomplete="off" maxlength="16">
-      <button id="tGo">ดูผล</button>
-    </div>
-    <div class="chips" id="roomChips"></div>
-    <div id="shareBox" style="display:none">
-      <div class="sharegrid">
-        <img id="qr" alt="QR สำหรับเข้าแบบประเมินของห้องนี้" width="132" height="132">
-        <div>
-          <p style="font-size:13.5px;color:var(--text-2);margin-bottom:8px">ให้นักศึกษาสแกน หรือเปิดลิงก์นี้ รหัสห้องจะถูกกรอกให้อัตโนมัติ</p>
-          <div class="code" id="shareLink"></div>
-          <button class="btn ghost mini" id="copyLink">คัดลอกลิงก์</button>
+  <div class="chips" id="roomChips" style="margin-top:18px"></div>
+
+  <div class="card" id="chartCard">
+    <div class="chart" id="chart"></div>
+    <div class="empty" id="distEmpty">ยังไม่มีผู้ตอบในห้องนี้</div>
+  </div>
+
+  <details class="more" id="tools">
+    <summary>เครื่องมือสำหรับผู้สอน</summary>
+
+    <div class="card">
+      <h3>เลือกห้องด้วยรหัส</h3>
+      <div class="roompick">
+        <input id="tRoom" type="text" placeholder="เช่น SEC01" autocomplete="off" maxlength="16">
+        <button id="tGo">ดูผล</button>
+      </div>
+      <div id="shareBox" style="display:none">
+        <div class="sharegrid">
+          <img id="qr" alt="QR สำหรับเข้าแบบประเมินของห้องนี้" width="132" height="132">
+          <div>
+            <p style="font-size:13.5px;color:var(--text-2);margin-bottom:8px">ให้นักศึกษาสแกน รหัสห้องจะถูกกรอกให้อัตโนมัติ</p>
+            <div class="code" id="shareLink"></div>
+            <button class="btn ghost mini" id="copyLink">คัดลอกลิงก์</button>
+          </div>
         </div>
       </div>
     </div>
-  </div>
 
-  <div class="stat">
-    <div class="box"><div class="n" id="kTotal">0</div><div class="l">ผู้ตอบทั้งหมด</div></div>
-    <div class="box"><div class="n" id="kTop">–</div><div class="l">แนวโน้มที่พบมากที่สุด</div></div>
-  </div>
-
-  <div class="card">
-    <h3>สัดส่วนแนวโน้มหลัก</h3>
-    <div class="dist" id="dist"></div>
-    <div class="empty" id="distEmpty">ยังไม่มีข้อมูล</div>
-  </div>
-
-  <div class="card">
-    <h3>สไตล์ที่พบในห้องนี้</h3>
-    <div class="chips" id="styleDist" style="margin-top:0"></div>
-  </div>
-
-  <div class="card">
-    <h3>ค่าเฉลี่ยของทั้งห้อง</h3>
-    <div class="bars" id="avgBars"></div>
-  </div>
-
-  <div class="card">
-    <h3>รายชื่อผู้ตอบ</h3>
-    <div style="overflow-x:auto">
-      <table class="tbl" id="tbl">
-        <thead><tr><th>ชื่อ</th><th>สไตล์</th><th>D</th><th>I</th><th>S</th><th>C</th><th></th></tr></thead>
-        <tbody></tbody>
-      </table>
+    <div class="card">
+      <h3>รายชื่อผู้ตอบ</h3>
+      <div style="overflow-x:auto">
+        <table class="tbl" id="tbl">
+          <thead><tr><th>ชื่อ</th><th>สไตล์</th><th>D</th><th>I</th><th>S</th><th>C</th><th></th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+      <div class="empty" id="tblEmpty">ยังไม่มีรายชื่อ</div>
+      <div class="row2" style="margin-top:14px">
+        <button class="btn ghost mini" id="csv" style="margin-top:0">ดาวน์โหลด CSV</button>
+        <button class="btn ghost mini" id="dedupe" style="margin-top:0">ลบรายการซ้ำ</button>
+      </div>
+      <button class="btn ghost mini" id="clear">ล้างข้อมูลห้องนี้</button>
     </div>
-    <div class="empty" id="tblEmpty">ยังไม่มีรายชื่อ</div>
-    <div class="row2" style="margin-top:14px">
-      <button class="btn ghost mini" id="csv" style="margin-top:0">ดาวน์โหลด CSV</button>
-      <button class="btn ghost mini" id="dedupe" style="margin-top:0">ลบรายการซ้ำ</button>
-    </div>
-    <button class="btn ghost mini" id="clear">ล้างข้อมูลห้องนี้</button>
-  </div>
 
-  <div class="card">
-    <h3>รับผลจากนักศึกษา</h3>
-    <p style="color:var(--text-2);font-size:14.5px;margin-bottom:12px">เปิดกลุ่มไลน์ กดเลือกข้อความทั้งหมด คัดลอก แล้วมาวางที่นี่ ระบบจะดึงเฉพาะรหัสออกมาเอง ข้อความอื่นและรหัสซ้ำจะถูกข้าม</p>
-    <textarea id="paste" placeholder="วางข้อความจากกลุ่มไลน์ทั้งก้อนได้เลย ระบบจะหยิบเฉพาะรหัสเอง"></textarea>
-    <button class="btn ghost mini" id="importBtn">เพิ่มเข้าห้อง</button>
-  </div>
+    <div class="card">
+      <h3>รับผลจากรหัสที่นักศึกษาส่ง</h3>
+      <textarea id="paste" placeholder="วางข้อความจากกลุ่มไลน์ทั้งก้อนได้เลย ระบบจะหยิบเฉพาะรหัสเอง"></textarea>
+      <button class="btn ghost mini" id="importBtn">เพิ่มเข้าห้อง</button>
+    </div>
+  </details>
 
   <div class="linkbar"><button id="toIntro">← กลับหน้าแบบประเมิน</button></div>
   <p class="foot" id="syncNote"></p>
@@ -480,7 +501,7 @@ details.more[open] summary::after{content:" ▴"}
    เว้นว่าง = เก็บในเครื่องนี้ และใช้วิธีส่งรหัสทางไลน์แทน
    ============================================================ */
 const SYNC_URL = "https://script.google.com/macros/s/AKfycbw9urbYFsD3PAtt4tffK_NZKarTBB6fNjEsHctpzuonu5sbxp1jn-AQo8dq8-tvnBS4YQ/exec";
-const TEACHER_PIN = "";   // เว้นว่าง = เข้าแดชบอร์ดได้เลย
+const TEACHER_PIN = "212224";   // เว้นว่าง = เข้าแดชบอร์ดได้โดยไม่ต้องกรอกรหัส
 
 /* ---------------- ข้อคำถาม 64 ข้อ ----------------
    ลำดับ facet ของข้อ 1-16, 17-32 และ 33-48 (กลับคะแนน) เหมือนกัน
@@ -715,7 +736,7 @@ function topFacets(F,n){
 /* ---------------- state ---------------- */
 let state={name:"",room:"",i:0,ans:new Array(64).fill(0),locked:false};
 const $=id=>document.getElementById(id);
-const screens={intro:$("s-intro"),quiz:$("s-quiz"),result:$("s-result"),teacher:$("s-teacher")};
+const screens={intro:$("s-intro"),quiz:$("s-quiz"),result:$("s-result"),teacher:$("s-teacher"),lock:$("s-lock")};
 function show(n){
   Object.values(screens).forEach(s=>s.classList.remove("on"));
   screens[n].classList.add("on");
@@ -915,16 +936,19 @@ const roomKey = r => (r||"ห้องเรียน").toUpperCase().replace(/[
 
 function pushRemote(rec){
   if(!CLOUD)return Promise.resolve(false);
-  const body={name:rec.n,room:roomKey(rec.r),answers:rec.a,scores:rec.s,style:rec.p,primary:rec.pk,t:Date.now()};
+  const body={name:rec.n,room:roomKey(rec.r),answers:rec.a,scores:rec.s,style:rec.p,primary:rec.pk,version:64,t:Date.now()};
   const url = IS_FB ? CLOUD+"/rooms/"+encodeURIComponent(roomKey(rec.r))+".json" : CLOUD;
   return fetch(url,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},
     body:JSON.stringify(body)}).then(r=>r.ok).catch(()=>false);
 }
+/* ชีตเดียวกันอาจมีข้อมูลจากฉบับ 20 ข้อปนอยู่ ให้รับเฉพาะแถวที่มีคำตอบครบ 64 ข้อ
+   เพราะคนละเกณฑ์คะแนน นำมารวมกันไม่ได้ */
 function toRow(x){
-  let s=x.scores;
-  if(!s && /^[1-5]{64}$/.test(String(x.answers))) s=score(String(x.answers).split("").map(Number)).comp;
-  return {n:x.name,r:(x.room||"ห้องเรียน").toString().toUpperCase(),a:x.answers,
-    s:s,p:x.style,pk:x.primary,t:x.t||0};
+  const a=String(x.answers||"").replace(/^'/,"");
+  if(!/^[1-5]{64}$/.test(a))return null;
+  const R=score(a.split("").map(Number)), pr=profile(R.comp);
+  return {n:x.name,r:(x.room||"ห้องเรียน").toString().toUpperCase(),a:a,
+    s:R.comp,p:x.style||pr.label,pk:x.primary||pr.primary,t:x.t||0};
 }
 async function fetchRemote(){
   if(!CLOUD)return null;
@@ -933,12 +957,12 @@ async function fetchRemote(){
       const r=await fetch(CLOUD+"/rooms.json",{cache:"no-store"});
       if(!r.ok)return null;
       const j=await r.json()||{}, out=[];
-      Object.values(j).forEach(room=>Object.values(room||{}).forEach(x=>{if(x&&x.answers)out.push(toRow(x))}));
+      Object.values(j).forEach(room=>Object.values(room||{}).forEach(x=>{const r=x&&toRow(x);if(r)out.push(r)}));
       return out;
     }
     const r=await fetch(CLOUD,{cache:"no-store"});
     const j=await r.json();
-    return (j.rows||j||[]).map(toRow);
+    return (j.rows||j||[]).map(toRow).filter(Boolean);
   }catch(e){return null}
 }
 
@@ -953,19 +977,17 @@ async function loadRows(){
   if(remote){
     const seen=new Set(),merged=[];
     remote.concat(local).forEach(r=>{
-      if(!r||!r.s)return;
+      if(!r||!r.s||String(r.a||"").length!==64)return;
       const k=[r.n,(r.r||"").toUpperCase(),r.a].join("|");
       if(seen.has(k))return; seen.add(k); merged.push(r);
     });
     ALL=merged;
-    $("tSubtitle").textContent="รวมผลจากทุกอุปกรณ์ ตามรหัสห้อง";
     st.querySelector("i").style.background="var(--c)";
-    st.querySelector("span").textContent="เชื่อมต่อแล้ว · ส่วนกลาง "+remote.length+" รายการ · อัปเดตเองทุก 20 วินาที";
+    st.querySelector("span").textContent="ออนไลน์ · "+remote.length+" รายการ";
   }else{
-    ALL=local.filter(r=>r&&r.s);
-    $("tSubtitle").textContent="สรุปผลตามรหัสห้อง จากข้อมูลในเครื่องนี้";
+    ALL=local.filter(r=>r&&r.s&&String(r.a||"").length===64);
     if(CLOUD){st.querySelector("i").style.background="var(--d)";
-      st.querySelector("span").textContent="ยังต่อส่วนกลางไม่ได้ กดรีเฟรชอีกครั้ง หรือใช้ข้อมูลในเครื่องไปก่อน"}
+      st.querySelector("span").textContent="ออฟไลน์ · แสดงข้อมูลในเครื่อง"}
   }
 }
 function roomsOf(){
@@ -986,43 +1008,30 @@ async function renderTeacher(reload=true){
   const list=roomsOf();
   if(!tRoom&&list.length){tRoom=list[0][0];$("tRoom").value=tRoom}
   $("roomChips").innerHTML=list.map(([k,c])=>
-    `<button data-r="${esc(k)}" class="${k===tRoom?"on":""}">${esc(k)} · ${c}</button>`).join("")
+    `<button data-r="${esc(k)}" class="${k===tRoom?"on":""}">${esc(k)} · ${c} คน</button>`).join("")
     || `<span style="font-size:13px;color:var(--text-3)">ยังไม่มีห้องใดมีผู้ตอบ</span>`;
   const rows=tRoom?ALL.filter(r=>(r.r||"ห้องเรียน").toUpperCase()===tRoom):[];
   shareCard();
   const n=rows.length;
-  $("kTotal").textContent=n;
-  const cnt={D:0,I:0,S:0,C:0}, styles={};
-  rows.forEach(r=>{
-    const k=r.pk||(r.p||"D")[0].toUpperCase();
-    if(cnt[k]!==undefined)cnt[k]++;
-    const st=r.p||k; styles[st]=(styles[st]||0)+1;
-  });
-  const top=KEYS.slice().sort((a,b)=>cnt[b]-cnt[a])[0];
-  $("kTop").textContent=n?DIM[top].emoji+" "+top+" ("+cnt[top]+")":"–";
-  $("kTop").style.color=n?TXT[top]:"";
+  $("tTitle").textContent = tRoom ? "ห้อง "+tRoom : "ภาพรวมของห้องเรียน";
+
+  const cnt={D:0,I:0,S:0,C:0};
+  rows.forEach(r=>{const k=r.pk||(r.p||"D")[0].toUpperCase();if(cnt[k]!==undefined)cnt[k]++});
+  const max=Math.max(1,...KEYS.map(k=>cnt[k]));
 
   $("distEmpty").style.display=n?"none":"block";
-  $("distEmpty").textContent=tRoom?"ห้อง "+tRoom+" ยังไม่มีผู้ตอบ":"ยังไม่มีข้อมูล";
-  $("dist").innerHTML=!n?"":KEYS.map(k=>{
-    const p=cnt[k]/n*100;
-    return `<div class="dcol"><div class="key" style="background:${HEX[k]};color:${CHIPFG[k]}">${k}</div>
-      <div class="body"><div class="lbl"><span>${DIM[k].emoji} ${DIM[k].animal} · ${DIM[k].name}</span><span><b>${cnt[k]} คน</b> · ${p.toFixed(0)}%</span></div>
-      <div class="bar"><span style="background:${HEX[k]};width:${p}%"></span></div></div></div>`;
+  $("distEmpty").textContent=tRoom?"ห้อง "+tRoom+" ยังไม่มีผู้ตอบ":"เลือกห้องด้านบนก่อน";
+  $("chart").style.display=n?"grid":"none";
+  $("chart").innerHTML=!n?"":KEYS.map(k=>{
+    const h=Math.round(cnt[k]/max*100);
+    return `<div class="col">
+      <span class="n" style="color:${TXT[k]}">${cnt[k]}</span>
+      <span class="pc">${Math.round(cnt[k]/n*100)}%</span>
+      <div class="stem" style="background:${HEX[k]};height:${h}%"></div>
+      <span class="ft"><span class="em">${DIM[k].emoji}</span>
+        <span class="k" style="color:${TXT[k]}">${k}</span>
+        <span class="an">${DIM[k].animal}</span></span></div>`;
   }).join("");
-
-  $("styleDist").innerHTML = n ? Object.entries(styles).sort((a,b)=>b[1]-a[1]).map(([st,c])=>{
-    const k=(STYLE12[st]?st[0].toUpperCase():"D");
-    const nm=STYLE12[st]?STYLE12[st].t:st;
-    return `<button style="border-color:${HEX[k]};color:${TXT[k]}">${st==="DUAL"?"Dual":st} · ${nm} × ${c}</button>`;
-  }).join("") : `<span style="font-size:13px;color:var(--text-3)">ยังไม่มีข้อมูล</span>`;
-
-  const avg={};KEYS.forEach(k=>avg[k]=n?rows.reduce((s,r)=>s+(+r.s[k]||0),0)/n:0);
-  $("avgBars").innerHTML=KEYS.map(k=>
-    `<div class="bar-row"><div class="top"><span class="k" style="color:${TXT[k]}">${k}</span>
-      <span class="nm">${DIM[k].emoji} ${DIM[k].th}</span><span class="lv">${n?level(avg[k]):"–"}</span>
-      <span class="v">${n?avg[k].toFixed(2):"–"}</span></div>
-      <div class="bar"><span style="background:${HEX[k]};width:${n?(avg[k]-1)/4*100:0}%"></span></div></div>`).join("");
 
   const tb=$("tbl").querySelector("tbody");
   $("tblEmpty").style.display=n?"none":"block";
@@ -1095,8 +1104,10 @@ $("csv").onclick=()=>{
   const b=new Blob(["\uFEFF"+head+body],{type:"text/csv;charset=utf-8"});
   const a=document.createElement("a");a.href=URL.createObjectURL(b);a.download="disc-"+(tRoom||"class")+".csv";a.click();
 };
+let unlocked=!TEACHER_PIN;
+try{ if(sessionStorage.getItem("disc_teacher")==="1")unlocked=true }catch(e){}
 function openTeacher(){
-  if(TEACHER_PIN && prompt("รหัสผ่านผู้สอน")!==TEACHER_PIN){toast("รหัสไม่ถูกต้อง");return}
+  if(!unlocked){ show("lock"); setTimeout(()=>$("pin").focus(),300); return }
   show("teacher");
   const q=new URLSearchParams(location.search).get("room");
   if(q&&!tRoom){tRoom=q.toUpperCase();$("tRoom").value=tRoom}
@@ -1104,6 +1115,19 @@ function openTeacher(){
   clearInterval(poll);
   if(CLOUD)poll=setInterval(()=>{if(screens.teacher.classList.contains("on"))renderTeacher()},20000);
 }
+$("pinGo").onclick=()=>{
+  const v=$("pin").value.trim();
+  if(v!==TEACHER_PIN){
+    const el=$("pin"); el.classList.add("bad"); el.value="";
+    setTimeout(()=>el.classList.remove("bad"),450);
+    toast("รหัสไม่ถูกต้อง"); return;
+  }
+  unlocked=true;
+  try{ sessionStorage.setItem("disc_teacher","1") }catch(e){}
+  $("pin").value=""; openTeacher();
+};
+$("pin").addEventListener("keydown",e=>{if(e.key==="Enter")$("pinGo").click()});
+$("pinBack").onclick=()=>{history.replaceState(null,"",location.pathname);show("intro")};
 function goTeacher(){ if(location.hash!=="#teacher")history.replaceState(null,"","#teacher"); openTeacher(); }
 $("refresh").onclick=()=>{toast("กำลังดึงข้อมูล…");renderTeacher()};
 $("toTeacher").onclick=goTeacher;
@@ -1111,9 +1135,7 @@ $("teacherFab").onclick=goTeacher;
 $("toIntro").onclick=()=>{clearInterval(poll);history.replaceState(null,"",location.pathname);show("intro")};
 addEventListener("hashchange",()=>{location.hash==="#teacher"?openTeacher():(clearInterval(poll),show("intro"))});
 if(location.hash==="#teacher")openTeacher();
-$("syncNote").textContent = CLOUD
-  ? "เชื่อมที่เก็บข้อมูลกลางแล้ว ทุกอุปกรณ์เห็นข้อมูลชุดเดียวกัน แยกตามรหัสห้อง"
-  : "ยังไม่ได้ตั้งค่าที่เก็บข้อมูลกลาง ข้อมูลจึงอยู่เฉพาะในเครื่องนี้ ใช้วิธีวางรหัสจากไลน์แทนได้";
+$("syncNote").textContent = CLOUD ? "" : "ยังไม่ได้ตั้งค่าที่เก็บข้อมูลกลาง ข้อมูลจึงอยู่เฉพาะในเครื่องนี้";
 (()=>{const q=new URLSearchParams(location.search).get("room");if(q)$("rm").value=q.toUpperCase()})();
 
 </script>
